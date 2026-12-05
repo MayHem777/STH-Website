@@ -154,6 +154,8 @@ collections:
           - { label: "Price From (incl. GST, ex factory)", name: priceFrom, widget: number, value_type: int, required: false }
           - { label: "Size", name: size, widget: string, required: false }
           - { label: "People and hot room size", name: area, widget: string, required: false }
+          - { label: "Image", name: image, widget: image, required: false }
+          - { label: "Image Alt Text", name: imageAlt, widget: string, required: false }
           - { label: "Floor Plan", name: floorPlan, widget: image, required: false }
       - { label: "Page Body", name: body, widget: markdown }
 

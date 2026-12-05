@@ -102,6 +102,8 @@ const breadcrumbSchema = {
     { '@type': 'ListItem', position: 3, name: 'Modular Saunas', item: 'https://www.sunshinetinyhouses.com.au/backyard-studios/saunas/' },
   ],
 };
+const interior = photo('/images/saunas/interior.webp', 'studio/saunas/interior');
+const crane = photo('/images/saunas/crane-lift.webp', 'studio/saunas/crane-lift');
 const slug = (n: string) => n.toLowerCase().replace(/\s+/g, '-');
 ---
 
@@ -144,6 +146,9 @@ const slug = (n: string) => n.toLowerCase().replace(/\s+/g, '-');
       <p class="lede">Three are 2.4 m wide, so they travel at legal road width. The Social is wider and travels as an oversize load.</p>
       {models.map((m) => (
         <article class="model-row" id={slug(m.name)}>
+          <div class="model-row__media">
+            {m.image && (() => { const pic = photo(m.image, `studio/saunas/model-${slug(m.name)}`); return <img src={pic.src} data-spot={pic.n} alt={m.imageAlt ?? `${m.name} modular sauna`} width="1200" height="675" loading="lazy" />; })()}
+          </div>
           <div class="model-row__body">
             <h3>{m.name}</h3>
             <p class="model-row__facts">
@@ -178,8 +183,13 @@ const slug = (n: string) => n.toLowerCase().replace(/\s+/g, '-');
 
   <section class="section section--surface">
     <div class="container">
-      <h2>How we size a sauna</h2>
-      <p class="lede">A good sauna is about proportions, not just floor area. These are the rules we design to, drawn from traditional Finnish practice and heater makers' guidance.</p>
+      <div class="sizing-head">
+        <div>
+          <h2>How we size a sauna</h2>
+          <p class="lede">A good sauna is about proportions, not just floor area. These are the rules we design to, drawn from traditional Finnish practice and heater makers' guidance.</p>
+        </div>
+        <img class="side-img" src={interior.src} data-spot={interior.n} alt="Inside a cedar-lined hot room: two-tier benches with LED strip lighting under each tier, a glass door and an electric heater with stones" width="1200" height="675" loading="lazy" />
+      </div>
       <div class="table-wrap">
         <table class="sizing">
           <thead><tr><th>What</th><th>Our standard</th><th>Why</th></tr></thead>
@@ -195,6 +205,7 @@ const slug = (n: string) => n.toLowerCase().replace(/\s+/g, '-');
     <div class="container two-col">
       <div>
         <h2>Delivered and craned in</h2>
+        <img class="side-img" src={crane.src} data-spot={crane.n} alt="A finished modular sauna lifted by a crane with a spreader bar over a fence into a Queensland backyard, guided by two installers in hi-vis" width="1200" height="675" loading="lazy" />
         <p>Your sauna leaves the factory finished. On delivery day a truck brings it to your street and a mobile crane lifts it over the house or fence and sets it onto its base. Most installs take a day.</p>
         <h3>What we need from your site</h3>
         <ul class="ticks">
@@ -246,19 +257,22 @@ const slug = (n: string) => n.toLowerCase().replace(/\s+/g, '-');
 .custom-note p { color: #fff; margin: 0; }
 h2 { margin-bottom: 1rem; }
 .lede { color: var(--color-text-muted); margin-bottom: 1.5rem; max-width: 60ch; }
-.model-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1.5rem 2.5rem; padding-block: 2rem; border-top: 1px solid var(--color-border); scroll-margin-top: 6rem; align-items: start; }
+.model-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem 2.5rem; padding-block: 2rem; border-top: 1px solid var(--color-border); scroll-margin-top: 6rem; align-items: start; }
 .model-row__body { display: flex; flex-direction: column; gap: 0.75rem; line-height: 1.65; }
 .model-row__body h3 { font-size: var(--font-size-2xl); }
 .model-row__facts { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; align-items: baseline; }
 .model-row__facts strong { font-size: var(--font-size-xl); }
 .model-row__facts span { color: var(--color-text-muted); }
-.model-row__plan { display: block; border: 1px solid var(--color-border); border-radius: var(--radius-card); overflow: hidden; background: #fff; }
+.model-row__media img { width: 100%; height: auto; border-radius: var(--radius-card); display: block; }
+.model-row__plan { grid-column: 1 / -1; max-width: 860px; display: block; border: 1px solid var(--color-border); border-radius: var(--radius-card); overflow: hidden; background: #fff; }
 .model-row__plan img { width: 100%; height: auto; display: block; }
 .small-print { font-size: var(--font-size-sm); color: var(--color-text-muted); margin-top: 1rem; }
 .steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding: 0; }
 .steps li { counter-increment: step; background: var(--color-surface); border-radius: var(--radius-card); padding: 1.5rem; line-height: 1.6; }
 .steps li::before { content: counter(step); display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--color-primary); color: #fff; font-weight: 700; margin-bottom: 0.75rem; }
 .steps h3 { font-size: var(--font-size-lg); margin-bottom: 0.5rem; }
+.sizing-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; margin-bottom: 1.5rem; }
+.side-img { width: 100%; height: auto; border-radius: var(--radius-card); display: block; margin-block: 0.5rem 1.25rem; }
 .table-wrap { overflow-x: auto; }
 .sizing { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius-card); overflow: hidden; }
 .sizing th, .sizing td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--color-border); vertical-align: top; line-height: 1.5; }
@@ -280,7 +294,7 @@ h2 { margin-bottom: 1rem; }
 .final-cta { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
 .final-cta p { max-width: 55ch; color: var(--color-text-muted); }
 @media (max-width: 900px) {
-  .sauna-intro, .two-col, .model-row { grid-template-columns: 1fr; }
+  .sauna-intro, .two-col, .model-row, .sizing-head { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
 }
 </style>
