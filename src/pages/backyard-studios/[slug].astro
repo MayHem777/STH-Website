@@ -6,7 +6,7 @@ import CTAButton from '../../components/CTAButton.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const products = await getCollection('products-class10a', ({ data }) => listed(data));
+  const products = await getCollection('products-class10a', ({ id, data }) => listed(data) && id !== 'saunas'); // saunas has its own page (saunas.astro)
   return products.map((p) => ({ params: { slug: p.id }, props: { product: p } }));
 }
 

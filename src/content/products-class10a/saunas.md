@@ -1,50 +1,54 @@
 ---
-title: "Backyard Saunas"
-tagline: "Hotel-quality wellness, at home."
-description: "Custom backyard saunas — traditional Finnish or infrared, fully lined and fitted. Your personal wellness sanctuary, delivered and installed."
+title: "Modular Saunas"
+tagline: "Built in our Noosaville factory. Craned into your backyard in a day."
+description: "Factory-built modular saunas, fully lined, fitted and wired in Noosaville, then trucked to site and craned into place. Four example models from 2 to 8 people, with change rooms, showers and cold plunges. Custom sizes and layouts available."
 draft: false
 order: 2
 heroImage: "/images/custom-sauna-2.jpg"
-heroImageAlt: "Custom built backyard sauna by Sunshine Tiny Houses"
+heroImageAlt: "Modular sauna built by Sunshine Tiny Houses"
 features:
-  - "Traditional Finnish or infrared sauna options"
-  - "Western red cedar or thermory ash internal lining"
-  - "Kiuas (Finnish) or infrared panel heaters"
-  - "Tempered glass door and window"
-  - "Exterior cladding to match your home"
-  - "Changing room / cool-down area available"
-  - "Outdoor shower connection point"
-  - "Colorbond or Zincalume roofing"
-  - "Delivered and installed — ready to use"
+  - "Built and fitted out in our Noosaville factory"
+  - "Delivered complete and craned onto your base"
+  - "Traditional electric, wood-fired or infrared heat"
+  - "Western red cedar or thermally modified timber linings"
+  - "Change rooms, showers and cold plunges in the same building"
+  - "Custom sizes and layouts available"
 specs:
-  Classification: "Class 10a (non-habitable)"
-  "Common sizes": "2m × 2m to 4m × 3m"
-  Foundation: "Concrete slab or screw piles"
-  "On-site time": "Approx. 2 weeks"
-  "Build time": "16–22 weeks from design sign-off"
-  Heater: "Kiuas wood-fired, electric, or infrared panels"
+  Classification: "Class 10a (non-habitable outbuilding)"
+  Builder: "QBCC #15205110"
+  Foundation: "Screw piles or concrete slab"
+  "On site": "Usually one day to crane and set down"
+models:
+  - name: "Nook"
+    blurb: "A compact sauna for two or three, with a roofed entry porch. The upper bench runs the full 2.16 m inside width of the module, so one person can lie down. Fits small yards and travels at legal road width."
+    size: "3.0 × 2.4 m module"
+    area: "2-3 people · hot room about 2.0 × 2.2 m"
+    floorPlan: "/images/saunas/A-nook.png"
+  - name: "Classic"
+    blurb: "Sauna and change room in one building. Change, hang your towel and cool down on the bench between rounds. Two-tier benches with a lie-down upper bench and a window to the view."
+    size: "4.5 × 2.4 m module"
+    area: "3-4 people · hot room about 2.2 × 2.2 m"
+    floorPlan: "/images/saunas/B-sauna-change.png"
+  - name: "Thermal Suite"
+    blurb: "The full hot and cold routine under one roof: a roofed deck with a cold plunge, a rinse shower and change room, and a larger hot room with tiered benches. Still travels at legal road width."
+    size: "6.0 × 2.4 m module"
+    area: "4-6 people · hot room about 2.6 × 2.2 m"
+    floorPlan: "/images/saunas/C-thermal-suite.png"
+  - name: "Social"
+    blurb: "A sauna house for families, acreage and retreats. U-shaped benches for up to eight, a change room with shower and vanity, a covered porch and a big picture window. Travels as an oversize load."
+    size: "6.0 × 3.5 m module"
+    area: "6-8 people · hot room about 2.8 × 3.3 m"
+    floorPlan: "/images/saunas/D-social.png"
 ---
 
-## Your Own Wellness Sanctuary
+## Finnish or infrared?
 
-Cold plunge, sweat session, reset. A backyard sauna isn't a luxury — it's one of the best investments you can make in your health and your property value. Recovery after training, stress relief after work, time with family — the sauna earns its place every day.
+**A traditional Finnish sauna** heats the air to around 70–100°C. You control the humidity by ladling water over the hot stones (löyly). This is the enveloping heat most people picture, and it's the one we design our hot rooms around. Heaters can be electric (with Wi-Fi control) or wood-fired.
 
-Our custom saunas are built in our Noosaville factory and delivered fully fitted. Choose from traditional Finnish wood-fired or electric, or infrared panels for a lower-temperature, deeply penetrating heat. We line the interior in Western red cedar or thermory ash — the timbers of choice for premium saunas worldwide.
+**An infrared sauna** runs cooler (about 45–60°C) and warms you directly with radiant panels rather than heating the air. It heats up faster and draws less power, and some people find it easier to sit in for longer.
 
-### Finnish or Infrared?
+We can build either, or a hybrid with both.
 
-**Traditional Finnish sauna** heats the air to 80–100°C. You control humidity by ladling water over the stones (löyly). The intense, enveloping heat is what most people picture when they think sauna. Deeply relaxing, socially enjoyable, and proven in the research literature for cardiovascular and recovery benefits.
+## Approvals
 
-**Infrared sauna** runs cooler (45–60°C) and heats the body directly rather than the air. Lower power draw, faster heat-up time, and a gentler experience that some people find easier to tolerate for longer sessions.
-
-We can build either — or a hybrid that does both.
-
-### Design Options
-
-A basic sauna is a simple insulated room with a heater and bench. But we can add a changing room or cool-down area, an outdoor shower connection, a viewing window, or external decking with a plunge pool provision. The exterior can be clad in Weathertex, timber weatherboard, or Colorbond to match your existing home.
-
-### Approval
-
-Backyard saunas are Class 10a structures — the same approval pathway as a garage or garden shed. In most Queensland councils, a compliant sauna will be accepted development. We'll advise on your specific situation when you enquire.
-
-*Pricing on application. Contact us for a free, no-obligation quote.*
+A sauna building is a Class 10a structure, the same class as a garage or shed. Very small outbuildings can be exempt from building approval in Queensland, but most saunas with a change room, shower or plunge need a Class 10a building approval, plus plumbing approval for any shower or drained plunge. We look after the approvals as part of your project and will tell you what applies to your site when you enquire.
