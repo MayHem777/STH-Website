@@ -5,7 +5,7 @@ description: "Factory-built modular saunas, fully lined, fitted and wired in Noo
 draft: false
 order: 2
 heroImage: "/images/saunas/social-hero.webp"
-heroImageAlt: "Social modular sauna house with glass doors and a timber deck beside a pool at dusk"
+heroImageAlt: "Social modular sauna house with a glass-fronted hot room, cedar double doors and a timber deck beside a pool at dusk"
 ogImage: "/images/saunas/og-saunas.jpg"
 features:
   - "Built and fitted out in our Noosaville factory"
