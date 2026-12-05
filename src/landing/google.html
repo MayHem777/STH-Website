@@ -1580,6 +1580,62 @@
   }
   */
   sthCaptureAttribution();
+  /* ── Meta advanced matching + FormSubmitAll (same block in meta / google / site-assessment / contact: keep in sync) ──
+     After a successful HubSpot submit: email, phone, first name, last name and postcode are trimmed, lower-cased and
+     SHA-256 hashed in the browser, then attached to the pixel with fbq('init', <the same pixel id>, userData).
+     Calling init again on the pixel Squarespace already started only adds the user data: no second PageView
+     (checked in fbevents.js 2026-11-21). Qualified submits also carry the hashes to /thank-you in sth_conv.ud so the
+     Lead event there gets them. FormSubmitAll fires on every successful submit, whatever the budget: reporting only,
+     never for an ad set, and it does not touch when Lead fires. */
+  var STH_PIXEL_ID = '1050187050868855';
+  function sthSha256(v) {
+    v = String(v || '').trim().toLowerCase();
+    if (!v || !(window.crypto && crypto.subtle && window.TextEncoder)) { return Promise.resolve(''); }
+    try {
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function (buf) {
+        return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      }, function () { return ''; });
+    } catch (e) { return Promise.resolve(''); }
+  }
+  /* Australian phone in +61 form, then without the '+' (Meta hashes country code + digits only):
+     '0412 345 678', '+61 412 345 678', '0061 412 345 678' all give '61412345678'. */
+  function sthPhone61(v) {
+    var d = String(v || '').replace(/\D/g, '');
+    if (d.indexOf('0061') === 0) { d = d.slice(4); }
+    else if (d.indexOf('61') === 0 && d.length === 11) { d = d.slice(2); }
+    d = d.replace(/^0+/, '');
+    return d ? '61' + d : '';
+  }
+  /* Postcode from a free-text suburb/address: the last 4-digit group with a word before it ('Cooroy QLD 4563'),
+     or the field on its own ('4563'). '12 Smith St' or '1234 Main Rd' give none: that is a street number. */
+  function sthPostcode(v) {
+    v = String(v || '').trim();
+    if (/^\d{4}$/.test(v)) { return v; }
+    var re = /\b\d{4}\b/g, m, pc = '';
+    while ((m = re.exec(v))) { if (/[a-z]/i.test(v.slice(0, m.index))) { pc = m[0]; } }
+    return pc;
+  }
+  /* 'Sarah van der Berg' -> first 'Sarah', last 'van der Berg' (one word = first name only). */
+  function sthSplitName(full) {
+    var p = String(full || '').trim().split(/\s+/).filter(Boolean);
+    return { first: p[0] || '', last: p.slice(1).join(' ') };
+  }
+  /* Resolves to {em, ph, fn, ln, zp}, hashed, with only the fields that have a value. Never rejects. */
+  function sthUserData(raw) {
+    var keys = ['em', 'ph', 'fn', 'ln', 'zp'];
+    var vals = [raw.email, sthPhone61(raw.phone), raw.first, raw.last, sthPostcode(raw.location)];
+    return Promise.all(vals.map(sthSha256)).then(function (h) {
+      var ud = {}; keys.forEach(function (k, i) { if (h[i]) { ud[k] = h[i]; } }); return ud;
+    }, function () { return {}; });
+  }
+  function sthMetaSubmitted(ud, budget, page) {
+    if (typeof fbq !== 'function') { return; }
+    try {
+      if (ud && Object.keys(ud).length) { fbq('init', STH_PIXEL_ID, ud); }
+      fbq('trackCustom', 'FormSubmitAll', { budget: budget || '', page: page });
+    } catch (e) {}
+  }
+  var STH_PAGE = 'google-ads-offer';  // FormSubmitAll page
 
   /* ── Ad conversion flag — read (once) by the /thank-you code block ──
      Qualified = $125k – $150k and above. Values must match the budget <option>s exactly (en dashes). */
@@ -1591,11 +1647,11 @@
     });
   }
   /* Returns the redirect path. Sets sessionStorage 'sth_conv' only for qualified budgets. */
-  function sthConversionRedirect(budget) {
+  function sthConversionRedirect(budget, ud) {
     var qualified = QUALIFIED_BUDGETS.indexOf(budget) !== -1;
     try {
       if (qualified) {
-        sessionStorage.setItem('sth_conv', JSON.stringify({ event_id: sthUuid(), budget: budget, source: STH_SOURCE, ts: Date.now() }));
+        sessionStorage.setItem('sth_conv', JSON.stringify({ event_id: sthUuid(), budget: budget, source: STH_SOURCE, ts: Date.now(), ud: ud || {} }));
       } else {
         sessionStorage.removeItem('sth_conv');  // never leave an older flag lying around for an unqualified submit
       }
@@ -1673,6 +1729,10 @@
       };
       // payload.fields = payload.fields.concat(sthAttributionFields(attr));  // see README before enabling
 
+      var sthName = sthSplitName((form.querySelector('input[name="name"]') || {}).value);
+      var udPromise = sthUserData({ email: (form.querySelector('input[name="email"]') || {}).value, phone: (form.querySelector('input[name="phone"]') || {}).value,
+        first: sthName.first, last: sthName.last, location: (form.querySelector('input[name="location"]') || {}).value });
+
       fetch(HS_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1681,9 +1741,12 @@
         .then(function (r) {
           if (r.ok) {
             var budget = (form.querySelector('select[name="approximate_budget"]') || {}).value || '';
-            var redirect = sthConversionRedirect(budget);
-            console.log('[STH] budget:', budget, '| redirect:', redirect);
-            window.location.href = redirect;
+            udPromise.then(function (ud) {
+              sthMetaSubmitted(ud, budget, STH_PAGE);
+              var redirect = sthConversionRedirect(budget, ud);
+              console.log('[STH] budget:', budget, '| redirect:', redirect);
+              setTimeout(function () { window.location.href = redirect; }, 300);  // lets the FormSubmitAll beacon leave
+            });
           } else {
             submitBtn.textContent = 'Error — please try again';
             submitBtn.disabled = false;

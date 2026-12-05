@@ -1,0 +1,638 @@
+<!-- Copied from sth-tracking-fix pages/site-assessment.html (commit e62b6d4, 21 Nov 2026) on 6 Dec 2026.
+     After the DNS cutover this file is the source: edit HERE. Until then the live page is sth-landing.pages.dev.
+     __SPOT_key__ / __SPOTURL_key__ become numbered photo spots (see src/pages/site-assessment.astro). -->
+<!--
+═══════════════════════════════════════════════════════════════════
+SUNSHINE TINY HOUSES — Free Site Assessment landing page (/site-assessment)
+Squarespace Code Block Version — v1 (29 Oct 2026)
+
+Built from the Meta landing page gist (57dcc57f…) — same CSS, tracking,
+conversion flag and HubSpot form. Keep the attribution / conversion
+helpers in sync with the other gists.
+
+OFFER: free site assessment, done BY HAND by Mitch or Nat using the
+STH Site Assessment tool (council-checker). Promise: a REPLY within
+2 business days; the assessment only for suitable leads ($125k+ budget,
+block within the delivery area). No pricing grid on this page (prices live on
+/meta-ads-offer and the brochure).
+
+FORM: HubSpot Forms API, portal 442170069, form abcc6489-… (same as the
+landing pages, so no HubSpot form change is needed):
+- city    = full property address (the field the assessment needs)
+- message = "Site assessment request. Ideal home: <answer>"
+  (AutoDraft and anyone reading HubSpot can tell these leads apart)
+
+TRACKING: identical to the Meta page.
+- $125k – $150k and above → sessionStorage 'sth_conv' (source 'meta')
+  → /thank-you fires Meta Lead + Google Ads conversion from the flag.
+- <$100k → /thank-you-pricing-guide · everything else → /thank-you?notag=1
+- No fbq init here: Squarespace's built-in Meta integration owns the pixel.
+- UTM + fbclid/gclid captured to sessionStorage 'sth_attr' and
+  re-attached to the HubSpot pageUri.
+═══════════════════════════════════════════════════════════════════
+-->
+
+<style>
+@media (max-width: 640px) {
+body { padding-bottom: calc(110px + env(safe-area-inset-bottom)) !important; }
+.page-section, .sqs-layout, .sqs-col-12, .sqs-block-content, .fe-block { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+footer.site-footer { display: none !important; }
+}
+
+#sth-meta {
+font-family: 'Outfit', system-ui, sans-serif;
+color: #1A1A1A;
+line-height: 1.6;
+-webkit-font-smoothing: antialiased;
+overflow-x: hidden;
+width: 100%;
+}
+#sth-meta *, #sth-meta *::before, #sth-meta *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+#sth-meta img { display: block; max-width: 100%; height: auto; }
+#sth-meta a { color: inherit; text-decoration: none; }
+#sth-meta .m-container { max-width: 680px; margin: 0 auto; padding: 0 1.25rem; }
+
+/* ── Buttons ── */
+#sth-meta .m-btn {
+display: inline-block; padding: 1.1rem 2rem; border-radius: 8px;
+font-family: 'Outfit', system-ui, sans-serif; font-weight: 700; font-size: 1.05rem;
+cursor: pointer; border: none; transition: background .2s, transform .15s, box-shadow .2s;
+line-height: 1.2; text-align: center;
+}
+#sth-meta .m-btn-primary { background: #5C6A5B; color: #fff; box-shadow: 0 4px 16px rgba(92,106,91,.4); }
+#sth-meta .m-btn-primary:hover { background: #4A574A; transform: translateY(-2px); }
+#sth-meta .m-btn-full { display: block; width: 100%; }
+
+/* ── Forms ── */
+#sth-meta .m-form-row { margin-bottom: .75rem; }
+#sth-meta .m-form-row label {
+display: block; font-size: .7rem; font-weight: 700; letter-spacing: .6px; text-transform: uppercase;
+color: #555; margin-bottom: .3rem; font-family: 'Outfit', system-ui, sans-serif;
+}
+#sth-meta .m-form-row input {
+width: 100%; padding: .9rem 1rem; border: 1.5px solid #DDD8D0; border-radius: 8px;
+font-family: 'Outfit', system-ui, sans-serif; font-size: 1rem; color: #1A1A1A; background: #FAFAF8;
+-webkit-appearance: none; appearance: none; transition: border-color .18s, box-shadow .18s; line-height: 1.4;
+}
+#sth-meta .m-form-row select {
+width: 100%; padding: .9rem 1rem; border: 1.5px solid #DDD8D0; border-radius: 8px;
+font-family: 'Outfit', system-ui, sans-serif; font-size: 1rem; color: #1A1A1A;
+background: #FAFAF8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 1rem center;
+-webkit-appearance: none; appearance: none; cursor: pointer; transition: border-color .18s, box-shadow .18s; line-height: 1.4;
+}
+#sth-meta .m-form-row select:focus { outline: none; border-color: #5C6A5B; background-color: #fff; box-shadow: 0 0 0 3px rgba(92,106,91,.12); }
+#sth-meta .m-form-row input:focus { outline: none; border-color: #5C6A5B; background: #fff; box-shadow: 0 0 0 3px rgba(92,106,91,.12); }
+#sth-meta .m-form-row input.m-invalid { border-color: #C0392B; background: #FFF8F7; box-shadow: 0 0 0 3px rgba(192,57,43,.1); }
+#sth-meta .m-field-error { display: none; font-size: .72rem; color: #C0392B; margin-top: .3rem; font-weight: 600; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-field-error.m-visible { display: block; }
+#sth-meta .m-privacy { font-size: .7rem; color: #AAA; text-align: center; margin-top: .65rem; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-form-success { display: none; text-align: center; padding: 2rem 1rem; }
+#sth-meta .m-form-success .fs-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+#sth-meta .m-form-success h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: .4rem; color: #1A1A1A; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-form-success p { font-size: .9rem; color: #666; line-height: 1.6; font-family: 'Outfit', system-ui, sans-serif; }
+
+/* ── 0. Logo header ── */
+#sth-meta .m-header { background: #fff; border-bottom: 1px solid #EDE8E1; padding: .85rem 1.25rem; display: flex; align-items: center; justify-content: center; }
+#sth-meta .m-header img { height: 120px; width: auto; display: block; }
+@media (max-width: 640px) { #sth-meta .m-header img { height: 50px; } }
+
+/* ── 1. Hero ── */
+#sth-meta .m-hero { position: relative; min-height: 75vh; display: flex; align-items: flex-end; overflow: hidden; }
+#sth-meta .m-hero-bg {
+position: absolute; inset: 0;
+background-image: url('__SPOTURL_lp/meta/hero-bg__');
+background-size: cover; background-position: center 40%;
+}
+#sth-meta .m-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.1) 100%); }
+#sth-meta .m-hero-content { position: relative; z-index: 1; width: 100%; padding: 3rem 1.5rem; max-width: 720px; margin: 0 auto; }
+#sth-meta .m-eyebrow {
+display: inline-block; background: rgba(200,169,110,.2); border: 1px solid rgba(200,169,110,.5); color: #C8A96E;
+font-size: .72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: .3rem .9rem;
+border-radius: 999px; margin-bottom: 1rem; font-family: 'Outfit', system-ui, sans-serif;
+}
+#sth-meta .m-hero h1 { font-size: clamp(2rem, 5.5vw, 3rem); font-weight: 800; color: #fff; line-height: 1.12; margin-bottom: .9rem; letter-spacing: -.3px; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-hero h1 em { font-style: normal; color: #C8A96E; }
+#sth-meta .m-hero-sub { font-size: 1rem; color: rgba(255,255,255,.82); line-height: 1.68; margin-bottom: 1.75rem; max-width: 520px; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-hero-cta-wrap { display: flex; flex-direction: column; gap: .65rem; align-items: flex-start; }
+#sth-meta .m-hero-reassure { font-size: .78rem; color: rgba(255,255,255,.45); font-family: 'Outfit', system-ui, sans-serif; }
+
+/* ── 2. Outcomes ── */
+#sth-meta .m-outcomes { background: #F4F0EB; padding: 2rem 1.25rem; }
+#sth-meta .m-outcomes-grid { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: .85rem; }
+#sth-meta .m-oc { background: #fff; border: 1px solid #DDE2DB; border-radius: 12px; padding: 1.1rem .85rem; text-align: center; }
+#sth-meta .m-oc .oc-icon { font-size: 1.65rem; display: block; margin-bottom: .4rem; }
+#sth-meta .m-oc .oc-label { font-size: .82rem; font-weight: 700; color: #1A1A1A; line-height: 1.3; font-family: 'Outfit', system-ui, sans-serif; }
+
+/* ── 3. Gallery ── */
+#sth-meta .m-gallery { padding: 3rem 1.25rem; background: #fff; }
+#sth-meta .m-gallery-intro { text-align: center; margin-bottom: 1.5rem; }
+#sth-meta .m-gallery-intro .m-label { font-size: .72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #5C6A5B; display: block; margin-bottom: .3rem; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-gallery-intro h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 800; color: #1A1A1A; line-height: 1.2; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; max-width: 680px; margin: 0 auto; }
+#sth-meta .m-gallery-grid figure { margin: 0; border-radius: 10px; overflow: hidden; background: #DDE2DB; }
+#sth-meta .m-gallery-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+
+/* ── 4. Featured review ── */
+#sth-meta .m-review-featured { background: #5C6A5B; padding: 3rem 1.25rem; }
+#sth-meta .m-review-featured .m-inner { max-width: 680px; margin: 0 auto; }
+#sth-meta .m-stars { color: #C8A96E; font-size: 1rem; letter-spacing: 2px; display: block; margin-bottom: .85rem; }
+#sth-meta .m-review-featured blockquote { font-size: 1.05rem; font-style: italic; line-height: 1.82; color: rgba(255,255,255,.93); margin-bottom: 1.35rem; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-rev-meta { display: flex; align-items: center; gap: .65rem; }
+#sth-meta .m-avatar { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: .88rem; color: #fff; flex-shrink: 0; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-rev-name { font-weight: 700; font-size: .88rem; display: block; color: #fff; font-family: 'Outfit', system-ui, sans-serif; white-space: nowrap; }
+#sth-meta .m-rev-detail { font-size: .72rem; color: rgba(255,255,255,.45); display: block; font-family: 'Outfit', system-ui, sans-serif; white-space: nowrap; }
+
+/* ── 5. Process ── */
+#sth-meta .m-process { padding: 3.5rem 1.25rem; background: #fff; }
+#sth-meta .m-process-intro { text-align: center; margin-bottom: 2.25rem; }
+#sth-meta .m-process-intro .m-label { font-size: .72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #5C6A5B; display: block; margin-bottom: .3rem; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-process-intro h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 800; color: #1A1A1A; line-height: 1.2; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-steps { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; }
+#sth-meta .m-step { display: flex; gap: 1.1rem; align-items: flex-start; }
+#sth-meta .m-step-num { width: 46px; height: 46px; border-radius: 50%; background: #5C6A5B; color: #fff; font-size: 1.1rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(92,106,91,.3); font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-step-body h3 { font-size: 1rem; font-weight: 700; margin-bottom: .3rem; color: #1A1A1A; font-family: 'Outfit', system-ui, sans-serif; line-height: 1.3; }
+#sth-meta .m-step-body p { font-size: .88rem; color: #666; line-height: 1.65; font-family: 'Outfit', system-ui, sans-serif; }
+
+/* ── 2b. What's in your report (factory-grid styling) ── */
+#sth-meta .m-factory { background: #fff; padding: 3.5rem 1.25rem; border-top: 1px solid #EDE8E1; }
+#sth-meta .m-factory-intro { text-align: center; margin-bottom: 2rem; }
+#sth-meta .m-factory-intro .m-label { font-size: .72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #5C6A5B; display: block; margin-bottom: .3rem; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-factory-intro h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 800; color: #1A1A1A; line-height: 1.2; margin-bottom: .75rem; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-factory-intro p { font-size: .95rem; color: #555; line-height: 1.72; max-width: 520px; margin: 0 auto; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-factory-grid { max-width: 680px; margin: 1.75rem auto 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+#sth-meta .m-factory-item { background: #F4F0EB; border-radius: 12px; padding: 1.5rem; }
+#sth-meta .m-factory-icon { font-size: 1.6rem; display: block; margin-bottom: .6rem; }
+#sth-meta .m-factory-item h3 { font-size: .95rem; font-weight: 700; color: #1A1A1A; margin-bottom: .35rem; line-height: 1.3; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-factory-item p { font-size: .85rem; color: #555; line-height: 1.65; font-family: 'Outfit', system-ui, sans-serif; }
+@media (max-width: 640px) { #sth-meta .m-factory-grid { grid-template-columns: 1fr; } }
+
+/* ── 6. Supporting reviews ── */
+#sth-meta .m-reviews2 { background: #F4F0EB; padding: 3rem 1.25rem; }
+#sth-meta .m-reviews2-grid { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+#sth-meta .m-rev-card { background: #fff; border: 1px solid #DDE2DB; border-radius: 12px; padding: 1.35rem; }
+#sth-meta .m-rev-card blockquote { font-size: .88rem; font-style: italic; color: #444; line-height: 1.72; margin-bottom: 1rem; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-rev-card .m-rev-name { color: #1A1A1A; white-space: nowrap; }
+#sth-meta .m-rev-card .m-rev-detail { color: #999; white-space: nowrap; }
+#sth-meta .m-rev-card .m-avatar { background: #DDE2DB; color: #1A1A1A; }
+
+/* ── 7. CTA + Form ── */
+#sth-meta .m-cta { background: #1A1A1A; padding: 4rem 1.25rem; }
+#sth-meta .m-cta-inner { max-width: 520px; margin: 0 auto; text-align: center; }
+#sth-meta .m-cta .m-label { font-size: .72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.3); display: block; margin-bottom: .5rem; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-cta h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: .75rem; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-cta h2 em { font-style: normal; color: #C8A96E; }
+#sth-meta .m-cta-sub { font-size: .95rem; color: rgba(255,255,255,.55); line-height: 1.72; margin-bottom: 2rem; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-form-card { background: #fff; border-radius: 16px; padding: 2rem; box-shadow: 0 16px 56px rgba(0,0,0,.45); text-align: left; }
+#sth-meta .m-form-card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: .2rem; color: #1A1A1A; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-form-sub { font-size: .82rem; color: #666; margin-bottom: 1.35rem; line-height: 1.5; font-family: 'Outfit', system-ui, sans-serif; }
+
+/* ── Sticky CTA ── */
+#sth-meta .m-sticky {
+display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999; background: #1A1A1A;
+padding: .75rem 1rem; padding-bottom: calc(.75rem + env(safe-area-inset-bottom)); gap: .6rem;
+box-shadow: 0 -4px 24px rgba(0,0,0,.3); border-top: 1px solid rgba(255,255,255,.08);
+}
+#sth-meta .m-sticky a { display: block; text-align: center; padding: .9rem 1rem; border-radius: 8px; font-weight: 700; font-size: 1rem; color: #fff; line-height: 1.2; font-family: 'Outfit', system-ui, sans-serif; }
+#sth-meta .m-sc-call { background: #5C6A5B; }
+#sth-meta .m-sc-form { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+#sth-meta .m-reviews2-grid { grid-template-columns: 1fr; }
+#sth-meta .m-rev-card { padding: 1.1rem; }
+}
+@media (max-width: 640px) {
+#sth-meta .m-hero { min-height: 100svh; background: #1A1A1A; }
+#sth-meta .m-hero-bg { background-size: 100% auto; background-repeat: no-repeat; background-position: center top; }
+#sth-meta .m-hero-bg::after { background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.75) 50%, rgba(0,0,0,.92) 100%); }
+#sth-meta .m-hero-content { padding-top: 56vw; padding-left: 1.25rem; padding-right: 1.25rem; }
+#sth-meta .m-hero-cta-wrap { align-items: stretch; }
+#sth-meta .m-form-card { padding: 1.5rem; }
+#sth-meta .m-sticky { display: flex; flex-direction: column; }
+#sth-meta .m-oc { padding: .85rem .5rem; }
+#sth-meta .m-oc .oc-icon { font-size: 1.3rem; }
+#sth-meta .m-oc .oc-label { font-size: .72rem; }
+}
+</style>
+
+<div id="sth-meta">
+
+<!-- 0. LOGO HEADER -->
+<header class="m-header">
+<img src="/images/logo.png" alt="Sunshine Tiny Houses" />
+</header>
+
+<!-- 1. HERO -->
+<section class="m-hero">
+<div class="m-hero-bg" role="img" aria-label="Completed secondary dwelling — Sunshine Tiny Houses Queensland"></div>
+<div class="m-hero-content">
+<span class="m-eyebrow">Sunshine Coast &amp; South East Queensland</span>
+<h1>Free Site Assessment<br><em>For Your Block.</em></h1>
+<p class="m-hero-sub">
+Thinking about a granny flat, secondary dwelling or studio? Send us your address and we'll reply within
+2 business days. If your block and plans suit one of our homes, Mitch or Nat will check your council's rules,
+setbacks, flood and bushfire overlays, and where a home could fit, free.
+</p>
+<div class="m-hero-cta-wrap">
+<a href="#m-enquire" class="m-btn m-btn-primary">Get My Free Site Assessment →</a>
+<span class="m-hero-reassure">Free. No obligation. A personal reply from Mitch or Nat — never a call centre.</span>
+</div>
+</div>
+</section>
+
+<!-- 2. OUTCOMES -->
+<div class="m-outcomes">
+<div class="m-outcomes-grid">
+<div class="m-oc"><span class="oc-icon">📐</span><span class="oc-label">Council Rules &amp; Setbacks</span></div>
+<div class="m-oc"><span class="oc-icon">🌊</span><span class="oc-label">Flood &amp; Bushfire Overlays</span></div>
+<div class="m-oc"><span class="oc-icon">🏡</span><span class="oc-label">Where a Home Fits</span></div>
+</div>
+</div>
+
+<!-- 2b. WHAT'S IN YOUR REPORT -->
+<section class="m-factory">
+<div class="m-factory-intro">
+<span class="m-label">What's In Your Report</span>
+<h2>Know What's Possible Before You Spend a Cent.</h2>
+<p>Every council has different rules for secondary dwellings. If your block and plans suit one of our homes, we check yours against your actual lot and send you a plain-English report — free, no obligation.</p>
+</div>
+<div class="m-factory-grid m-container">
+<div class="m-factory-item"><span class="m-factory-icon">📏</span><h3>Size, Height &amp; Setbacks</h3><p>The maximum floor area, height and boundary setbacks your council allows for a secondary dwelling on your zone and lot size.</p></div>
+<div class="m-factory-item"><span class="m-factory-icon">🗺️</span><h3>Planning Overlays</h3><p>Flood, bushfire, landslide and steep land overlays that touch your lot, and what they could mean for a build.</p></div>
+<div class="m-factory-item"><span class="m-factory-icon">🚰</span><h3>Sewer &amp; Water Mains</h3><p>Where mapped (Sunshine Coast, Noosa and Moreton Bay), the sewer and water mains near your home site.</p></div>
+<div class="m-factory-item"><span class="m-factory-icon">🏡</span><h3>Where a Home Could Go</h3><p>A site plan showing the space available, with a link so you can mark up where you'd like your home.</p></div>
+</div>
+</section>
+
+<!-- 3. GALLERY -->
+<section class="m-gallery">
+<div class="m-gallery-intro">
+<span class="m-label">Completed Projects</span>
+<h2>Built in Noosaville. Delivered Across QLD.</h2>
+</div>
+<div class="m-gallery-grid">
+<figure><img src="__SPOT_lp/meta/gallery-1__" alt="Completed granny flat exterior" loading="lazy" /></figure>
+<figure><img src="__SPOT_lp/meta/gallery-2__" alt="Interior finish and fitout" loading="lazy" /></figure>
+<figure><img src="__SPOT_lp/meta/gallery-3__" alt="Completed project exterior" loading="lazy" /></figure>
+<figure><img src="__SPOT_lp/meta/gallery-4__" alt="Completed project" loading="lazy" /></figure>
+</div>
+</section>
+
+<!-- 4. FEATURED REVIEW -->
+<section class="m-review-featured">
+<div class="m-inner m-container">
+<span class="m-stars">★★★★★</span>
+<blockquote>
+"I cannot sing enough praise for Sunshine Tiny Houses. Their product is excellent, their service
+and attention to detail was extraordinary, and we trusted them completely. Such a pleasure
+to do business with and a beautiful home as a final result. They went over and above.
+Highly recommended."
+</blockquote>
+<div class="m-rev-meta">
+<div class="m-avatar">KL</div>
+<div>
+<span class="m-rev-name">Katia L.</span>
+<span class="m-rev-detail">Queensland · Verified Google Review</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 5. HOW IT WORKS -->
+<section class="m-process">
+<div class="m-process-intro">
+<span class="m-label">How It Works</span>
+<h2>How Your Free Assessment Works</h2>
+</div>
+<div class="m-steps m-container">
+<div class="m-step"><div class="m-step-num">1</div><div class="m-step-body"><h3>Send Us Your Address</h3><p>Fill in the short form below with your property address and what you're thinking of building.</p></div></div>
+<div class="m-step"><div class="m-step-num">2</div><div class="m-step-body"><h3>Mitch or Nat Checks Your Block</h3><p>We look up your lot, zone and overlays and check them against your council's secondary dwelling rules.</p></div></div>
+<div class="m-step"><div class="m-step-num">3</div><div class="m-step-body"><h3>We'll Be in Touch</h3><p>We reply within 2 business days. If your block and plans suit one of our homes, your free site assessment follows by email, with honest advice on what would suit your block.</p></div></div>
+</div>
+</section>
+
+<!-- 6. SUPPORTING REVIEWS -->
+<section class="m-reviews2">
+<div class="m-reviews2-grid m-container">
+<div class="m-rev-card">
+<span class="m-stars">★★★★★</span>
+<blockquote>"We had a really positive experience working with the team at Sunshine Tiny Houses. Communication was excellent throughout. They were quick to respond, open to ideas and genuinely invested in making sure everything aligned with what we wanted."</blockquote>
+<div class="m-rev-meta"><div class="m-avatar">LW</div><div><span class="m-rev-name">Linda W.</span><span class="m-rev-detail">Google Review</span></div></div>
+</div>
+<div class="m-rev-card">
+<span class="m-stars">★★★★★</span>
+<blockquote>"It was an absolute pleasure working with the team. Nothing was a problem for them. Their attention to detail, input and after-sales service was fantastic. I would highly recommend engaging Sunshine Tiny Houses."</blockquote>
+<div class="m-rev-meta"><div class="m-avatar">JS</div><div><span class="m-rev-name">James S.</span><span class="m-rev-detail">Google Review</span></div></div>
+</div>
+<div class="m-rev-card">
+<span class="m-stars">★★★★★</span>
+<blockquote>"Absolutely loved working with Mitch and his team. Communication was always on point, incredibly responsive and full of knowledge. We wouldn't hesitate to have them complete another project for us."</blockquote>
+<div class="m-rev-meta"><div class="m-avatar">TC</div><div><span class="m-rev-name">Taleah C.</span><span class="m-rev-detail">Google Review</span></div></div>
+</div>
+</div>
+</section>
+
+<!-- 7. CTA + FORM -->
+<section class="m-cta" id="m-enquire">
+<div class="m-cta-inner">
+<span class="m-label">Free Site Assessment</span>
+<h2>What Can You Build<br><em>on Your Block?</em></h2>
+<p class="m-cta-sub">Tell us where your property is and what you're planning. If it suits one of our homes, we'll check your block for you. Free, no obligation, and no sales pitch.</p>
+
+<div class="m-form-card">
+<h3>Get My Free Site Assessment →</h3>
+<p class="m-form-sub">Takes 30 seconds. We need the full street address to look up your lot.</p>
+
+<form class="m-lp-form" data-form-id="m-main-form">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+<div class="m-form-row">
+<label for="m-name">Your Name</label>
+<input type="text" id="m-name" name="name" placeholder="e.g. Sarah Johnson" required autocomplete="name" />
+</div>
+<div class="m-form-row">
+<label for="m-phone">Phone Number</label>
+<input type="tel" id="m-phone" name="phone" placeholder="e.g. 0412 345 678" required autocomplete="tel" />
+</div>
+<div class="m-form-row">
+<label for="m-email">Email Address</label>
+<input type="email" id="m-email" name="email" placeholder="e.g. sarah@email.com" required autocomplete="email" />
+</div>
+<div class="m-form-row">
+<label for="m-suburb">Property Address</label>
+<input type="text" id="m-suburb" name="location" placeholder="e.g. 12 Smith St, Cooroy QLD 4563" required autocomplete="street-address" />
+</div>
+
+<div class="m-form-row">
+<label for="m-ideal">What are you thinking of building?</label>
+<select id="m-ideal" name="ideal_home" required>
+<option value="" disabled selected>Select an option</option>
+<option value="1 Bed, 1 Bath">1 Bed, 1 Bath</option>
+<option value="2 Bed, 1 Bath">2 Bed, 1 Bath</option>
+<option value="2 Bed, 2 Bath">2 Bed, 2 Bath</option>
+<option value="Utility Room">Utility Room</option>
+<option value="Office Space">Office Space</option>
+<option value="Something larger or custom">Something larger or custom</option>
+<option value="Not sure yet">Not sure yet</option>
+</select>
+</div>
+
+<div class="m-form-row">
+<label for="m-budget">What's your approximate budget?</label>
+<select id="m-budget" name="approximate_budget" required>
+<option value="" disabled selected>Select a range</option>
+<option value="<$100k">&lt;$100k</option>
+<option value="$100k – $125k">$100k – $125k</option>
+<option value="$125k – $150k">$125k – $150k</option>
+<option value="$150k – $175k">$150k – $175k</option>
+<option value="$175k – $200k">$175k – $200k</option>
+<option value="$200k – $250k">$200k – $250k</option>
+<option value="$250k+">$250k+</option>
+<option value="Not sure yet">Not sure yet</option>
+</select>
+</div>
+
+<button type="submit" class="m-btn m-btn-primary m-btn-full" style="margin-top:.5rem;">
+Get My Free Site Assessment →
+</button>
+<p class="m-privacy">🔒 No spam. No obligation. Ever.</p>
+</form>
+
+<div class="m-form-success" id="m-main-form-success" aria-live="polite">
+<span class="fs-icon">✅</span>
+<h3>You're all set.</h3>
+<p>Mitch or Nat will reply within 2 business days. If your block and plans suit one of our homes, we'll send your free site assessment.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STICKY MOBILE CTA -->
+<div class="m-sticky" id="m-sticky-cta" aria-label="Quick contact">
+<a href="tel:0753158365" class="m-sc-call">☎ Call Mitch or Nat</a>
+<a href="#m-enquire" class="m-sc-form">Free Assessment →</a>
+</div>
+
+</div><!-- /#sth-meta -->
+
+<script>
+(function () {
+'use strict';
+var HS_ENDPOINT = 'https://api.hsforms.com/submissions/v3/integration/submit/442170069/abcc6489-5270-4b70-8e18-b5477c19f227';
+var STH_SOURCE = 'meta'; // written into the sth_conv flag
+
+/* ── Attribution capture (same block in meta / google / contact / site-assessment — keep in sync) ── */
+var STH_ATTR_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid', 'gclid'];
+function sthCaptureAttribution() {
+try {
+var qs = new URLSearchParams(window.location.search), found = {}, any = false;
+STH_ATTR_KEYS.forEach(function (k) { var v = qs.get(k); if (v) { found[k] = v; any = true; } });
+if (any) { found.landing_url = window.location.href; found.ts = Date.now(); sessionStorage.setItem('sth_attr', JSON.stringify(found)); }
+} catch (e) {}
+}
+function sthGetAttribution() {
+try { return JSON.parse(sessionStorage.getItem('sth_attr')) || {}; } catch (e) { return {}; }
+}
+function sthPageUri(attr) {
+try {
+var u = new URL(window.location.href);
+STH_ATTR_KEYS.forEach(function (k) { if (attr[k] && !u.searchParams.has(k)) u.searchParams.set(k, attr[k]); });
+return u.toString();
+} catch (e) { return window.location.href; }
+}
+function sthHubspotContext(attr) {
+var ctx = { pageUri: sthPageUri(attr), pageName: document.title };
+var hutkMatch = document.cookie.match(/hubspotutk=([^;]+)/);
+if (hutkMatch) { ctx.hutk = hutkMatch[1]; }
+return ctx;
+}
+sthCaptureAttribution();
+/* ── Meta advanced matching + FormSubmitAll (same block in meta / google / site-assessment / contact: keep in sync) ──
+   After a successful HubSpot submit: email, phone, first name, last name and postcode are trimmed, lower-cased and
+   SHA-256 hashed in the browser, then attached to the pixel with fbq('init', <the same pixel id>, userData).
+   Calling init again on the pixel Squarespace already started only adds the user data: no second PageView
+   (checked in fbevents.js 2026-11-21). Qualified submits also carry the hashes to /thank-you in sth_conv.ud so the
+   Lead event there gets them. FormSubmitAll fires on every successful submit, whatever the budget: reporting only,
+   never for an ad set, and it does not touch when Lead fires. */
+var STH_PIXEL_ID = '1050187050868855';
+function sthSha256(v) {
+  v = String(v || '').trim().toLowerCase();
+  if (!v || !(window.crypto && crypto.subtle && window.TextEncoder)) { return Promise.resolve(''); }
+  try {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    }, function () { return ''; });
+  } catch (e) { return Promise.resolve(''); }
+}
+/* Australian phone in +61 form, then without the '+' (Meta hashes country code + digits only):
+   '0412 345 678', '+61 412 345 678', '0061 412 345 678' all give '61412345678'. */
+function sthPhone61(v) {
+  var d = String(v || '').replace(/\D/g, '');
+  if (d.indexOf('0061') === 0) { d = d.slice(4); }
+  else if (d.indexOf('61') === 0 && d.length === 11) { d = d.slice(2); }
+  d = d.replace(/^0+/, '');
+  return d ? '61' + d : '';
+}
+/* Postcode from a free-text suburb/address: the last 4-digit group with a word before it ('Cooroy QLD 4563'),
+   or the field on its own ('4563'). '12 Smith St' or '1234 Main Rd' give none: that is a street number. */
+function sthPostcode(v) {
+  v = String(v || '').trim();
+  if (/^\d{4}$/.test(v)) { return v; }
+  var re = /\b\d{4}\b/g, m, pc = '';
+  while ((m = re.exec(v))) { if (/[a-z]/i.test(v.slice(0, m.index))) { pc = m[0]; } }
+  return pc;
+}
+/* 'Sarah van der Berg' -> first 'Sarah', last 'van der Berg' (one word = first name only). */
+function sthSplitName(full) {
+  var p = String(full || '').trim().split(/\s+/).filter(Boolean);
+  return { first: p[0] || '', last: p.slice(1).join(' ') };
+}
+/* Resolves to {em, ph, fn, ln, zp}, hashed, with only the fields that have a value. Never rejects. */
+function sthUserData(raw) {
+  var keys = ['em', 'ph', 'fn', 'ln', 'zp'];
+  var vals = [raw.email, sthPhone61(raw.phone), raw.first, raw.last, sthPostcode(raw.location)];
+  return Promise.all(vals.map(sthSha256)).then(function (h) {
+    var ud = {}; keys.forEach(function (k, i) { if (h[i]) { ud[k] = h[i]; } }); return ud;
+  }, function () { return {}; });
+}
+function sthMetaSubmitted(ud, budget, page) {
+  if (typeof fbq !== 'function') { return; }
+  try {
+    if (ud && Object.keys(ud).length) { fbq('init', STH_PIXEL_ID, ud); }
+    fbq('trackCustom', 'FormSubmitAll', { budget: budget || '', page: page });
+  } catch (e) {}
+}
+var STH_PAGE = 'site-assessment';  // FormSubmitAll page
+
+/* ── Ad conversion flag — read (once) by the /thank-you code block ──
+Qualified = $125k – $150k and above. Values must match the budget <option>s exactly (en dashes). */
+var QUALIFIED_BUDGETS = ['$125k – $150k', '$150k – $175k', '$175k – $200k', '$200k – $250k', '$250k+'];
+function sthUuid() {
+if (window.crypto && typeof crypto.randomUUID === 'function') { return crypto.randomUUID(); }
+return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+});
+}
+function sthConversionRedirect(budget, ud) {
+var qualified = QUALIFIED_BUDGETS.indexOf(budget) !== -1;
+try {
+if (qualified) {
+sessionStorage.setItem('sth_conv', JSON.stringify({ event_id: sthUuid(), budget: budget, source: STH_SOURCE, ts: Date.now(), ud: ud || {} }));
+} else {
+sessionStorage.removeItem('sth_conv');
+}
+} catch (e) {}
+if (budget === '<$100k') { return '/thank-you-pricing-guide/'; }
+return qualified ? '/thank-you/' : '/thank-you/?notag=1';
+}
+
+function isValidPhone(v) { return v.replace(/[\s\-().+]/g, '').length >= 10; }
+function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+function showError(input, msg) {
+input.classList.add('m-invalid');
+var err = input.parentNode.querySelector('.m-field-error');
+if (!err) { err = document.createElement('span'); err.className = 'm-field-error'; input.parentNode.appendChild(err); }
+err.textContent = msg;
+err.classList.add('m-visible');
+}
+function clearError(input) {
+input.classList.remove('m-invalid');
+var err = input.parentNode.querySelector('.m-field-error');
+if (err) err.classList.remove('m-visible');
+}
+function validatePhone(input) {
+if (!input.value) return true;
+if (!isValidPhone(input.value)) { showError(input, 'Please enter a valid phone number.'); return false; }
+clearError(input); return true;
+}
+function validateEmail(input) {
+if (!input.value) return true;
+if (!isValidEmail(input.value)) { showError(input, 'Please enter a valid email address.'); return false; }
+clearError(input); return true;
+}
+/* A street address needs a number and a street name: "Cooroy" alone can't be looked up. */
+function validateAddress(input) {
+var v = (input.value || '').trim();
+if (!v) return true;
+if (!/\d/.test(v) || v.length < 8) { showError(input, 'Please enter the full street address, e.g. 12 Smith St, Cooroy.'); return false; }
+clearError(input); return true;
+}
+
+document.querySelectorAll('.m-lp-form').forEach(function (form) {
+var submitBtn = form.querySelector('[type="submit"]');
+var phoneInput = form.querySelector('input[name="phone"]');
+var emailInput = form.querySelector('input[name="email"]');
+var addrInput = form.querySelector('input[name="location"]');
+
+if (phoneInput) {
+phoneInput.addEventListener('blur', function () { validatePhone(phoneInput); });
+phoneInput.addEventListener('input', function () { if (phoneInput.classList.contains('m-invalid')) validatePhone(phoneInput); });
+}
+if (emailInput) {
+emailInput.addEventListener('blur', function () { validateEmail(emailInput); });
+emailInput.addEventListener('input', function () { if (emailInput.classList.contains('m-invalid')) validateEmail(emailInput); });
+}
+if (addrInput) {
+addrInput.addEventListener('blur', function () { validateAddress(addrInput); });
+addrInput.addEventListener('input', function () { if (addrInput.classList.contains('m-invalid')) validateAddress(addrInput); });
+}
+
+form.addEventListener('submit', function (e) {
+e.preventDefault();
+if (phoneInput && !validatePhone(phoneInput)) return;
+if (emailInput && !validateEmail(emailInput)) return;
+if (addrInput && !validateAddress(addrInput)) return;
+submitBtn.textContent = 'Sending…';
+submitBtn.disabled = true;
+
+var attr = sthGetAttribution();
+var payload = {
+fields: [
+{ name: 'firstname', value: (form.querySelector('input[name="name"]') || {}).value || '' },
+{ name: 'phone', value: (form.querySelector('input[name="phone"]') || {}).value || '' },
+{ name: 'email', value: (form.querySelector('input[name="email"]') || {}).value || '' },
+{ name: 'city', value: (form.querySelector('input[name="location"]') || {}).value || '' },
+{ name: 'message', value: 'Site assessment request. Ideal home: ' + ((form.querySelector('select[name="ideal_home"]') || {}).value || '') },
+{ name: 'approximate_budget', value: (form.querySelector('select[name="approximate_budget"]') || {}).value || '' }
+],
+context: sthHubspotContext(attr)
+};
+
+var sthName = sthSplitName((form.querySelector('input[name="name"]') || {}).value);
+var udPromise = sthUserData({ email: (form.querySelector('input[name="email"]') || {}).value, phone: (form.querySelector('input[name="phone"]') || {}).value,
+  first: sthName.first, last: sthName.last, location: (form.querySelector('input[name="location"]') || {}).value });
+
+fetch(HS_ENDPOINT, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify(payload)
+})
+.then(function (r) {
+if (r.ok) {
+var budget = (form.querySelector('select[name="approximate_budget"]') || {}).value || '';
+udPromise.then(function (ud) {
+sthMetaSubmitted(ud, budget, STH_PAGE);
+var redirect = sthConversionRedirect(budget, ud);
+setTimeout(function () { window.location.href = redirect; }, 300);  // lets the FormSubmitAll beacon leave
+});
+} else {
+submitBtn.textContent = 'Error — please try again';
+submitBtn.disabled = false;
+}
+})
+.catch(function () {
+submitBtn.textContent = 'Error — please try again';
+submitBtn.disabled = false;
+});
+});
+});
+
+var hero = document.querySelector('#sth-meta .m-hero');
+var sticky = document.getElementById('m-sticky-cta');
+if (hero && sticky && 'IntersectionObserver' in window) {
+new IntersectionObserver(function (entries) {
+sticky.style.display = entries[0].isIntersecting ? 'none' : '';
+}, { threshold: 0.05 }).observe(hero);
+}
+})();
+</script>
