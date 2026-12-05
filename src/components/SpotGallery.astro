@@ -9,7 +9,9 @@ import { spotsWithPrefix, SHOW_SPOT_NUMBERS } from '../lib/photos';
 export interface Props { prefix: string; title?: string; alt: string; group?: string; alts?: Record<string, string>; extra?: { src: string; width: number; height: number }[]; }
 const { prefix, title, alt, group = prefix, alts = {}, extra = [] } = Astro.props;
 const all = spotsWithPrefix(prefix);
-const shown = all.filter((s) => s.src || SHOW_SPOT_NUMBERS);
+// Empty numbered spots show as placeholders on preview builds only, and never when extra photos fill the grid
+// (the gallery page: Mitch 2026-12-06 didn't want placeholders above the real photos).
+const shown = all.filter((s) => s.src || (SHOW_SPOT_NUMBERS && extra.length === 0));
 ---
 {(shown.length > 0 || extra.length > 0) && (
   <section class="section spot-gallery">
