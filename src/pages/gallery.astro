@@ -5,9 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spotsWithPrefix, SHOW_SPOT_NUMBERS } from '../lib/photos';
 // The photos from the old Squarespace gallery (scripts/import-squarespace-gallery.mjs writes this list).
-// Shown after Nat's numbered gallery spots; until the import has run the list doesn't exist and nothing shows.
+// Each photo is sorted into modular or tiny house ('type') and shown after Nat's numbered spots in that section; until the import has run the list doesn't exist and nothing shows.
 const archiveFile = path.resolve('src/data/gallery-archive.json');
-const archive: { src: string; width: number; height: number }[] =
+const archive: { src: string; width: number; height: number; type: 'modular' | 'thow' }[] =
   fs.existsSync(archiveFile) ? JSON.parse(fs.readFileSync(archiveFile, 'utf8')) : [];
 const hasPhotos = SHOW_SPOT_NUMBERS || archive.length > 0 || spotsWithPrefix('gallery/').some((s) => s.src);
 ---
@@ -27,22 +27,8 @@ const hasPhotos = SHOW_SPOT_NUMBERS || archive.length > 0 || spotsWithPrefix('ga
   </section>
 
   <!-- Two sections, modular homes first (Mitch 2026-10-17). Each shows only once it has photos. -->
-  <SpotGallery prefix="gallery/modular-" title="Class 1a modular homes" alt="Sunshine Tiny Houses Class 1a modular home, photo" />
-  <SpotGallery prefix="gallery/thow-" title="Tiny houses on wheels" alt="Sunshine Tiny Houses tiny house on wheels, photo" />
-
-  {archive.length > 0 && (
-  <section class="section archive">
-    <div class="container">
-      <h2>More from the workshop</h2>
-      <p class="archive__intro">Modular homes, tiny houses on wheels and studios we've built since 2022, from the factory floor to delivery day.</p>
-      <div class="archive__grid">
-        {archive.map((p, i) => (
-          <a href={p.src} data-lightbox="archive"><img src={p.src} width={p.width} height={p.height} loading={i < 8 ? 'eager' : 'lazy'} decoding="async" alt={`Sunshine Tiny Houses build, photo ${i + 1} of ${archive.length}`} /></a>
-        ))}
-      </div>
-    </div>
-  </section>
-  )}
+  <SpotGallery prefix="gallery/modular-" title="Class 1a modular homes" alt="Sunshine Tiny Houses Class 1a modular home, photo" extra={archive.filter((p) => p.type === 'modular')} />
+  <SpotGallery prefix="gallery/thow-" title="Tiny houses on wheels" alt="Sunshine Tiny Houses tiny house on wheels, photo" extra={archive.filter((p) => p.type === 'thow')} />
 
   {!hasPhotos && (
   <section class="section">
@@ -68,11 +54,6 @@ const hasPhotos = SHOW_SPOT_NUMBERS || archive.length > 0 || spotsWithPrefix('ga
 }
 .page-hero h1 { color: #fff; }
 .page-hero__sub { color: rgba(255,255,255,.7); margin-top: .75rem; font-size: 1.1rem; }
-
-.archive h2 { margin-bottom: .5rem; }
-.archive__intro { color: var(--color-text-body); margin-bottom: 1.5rem; }
-.archive__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .75rem; }
-.archive__grid img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-card-sm); display: block; background: var(--color-surface); }
 
 .gallery-empty {
   text-align: center;

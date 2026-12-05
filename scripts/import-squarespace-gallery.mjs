@@ -6,7 +6,8 @@
 // each one in Squarespace's order, skips exact duplicates (same file uploaded twice), turns it the right way
 // up, resizes to max 1600 px and saves public/images/gallery/NNN.webp. Writes src/data/gallery-archive.json,
 // which /gallery/ shows. Needs a network that can reach Squarespace (the cloud workspace can't).
-// Safe to re-run: it rewrites the folder and the list from scratch.
+// Safe to re-run: it rewrites the folder and the list from scratch. Each entry's 'type' (modular / thow, which
+// gallery section it shows in) was then set by hand after looking at the photos (6 Dec 2026): re-running drops it.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import sharp from 'sharp';
