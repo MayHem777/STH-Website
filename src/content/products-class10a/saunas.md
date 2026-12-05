@@ -36,7 +36,7 @@ models:
     floorPlan: "/images/saunas/B-sauna-change.png"
   - name: "Thermal Suite"
     image: "/images/saunas/thermal-suite.webp"
-    imageAlt: "Thermal Suite 6 m modular sauna with cedar and black cladding on a timber deck in a tropical garden"
+    imageAlt: "Thermal Suite 6 m modular sauna with cedar and black cladding, a timber deck and a black cold plunge tub beside the hot room end"
     blurb: "The full hot and cold routine: a change room with a rinse shower, a larger hot room with tiered benches, and a cold plunge on the deck outside the glass sauna door. Still travels at legal road width."
     size: "6.0 × 2.4 m module"
     area: "4-6 people · hot room about 2.8 × 2.2 m"
