@@ -80,3 +80,11 @@
 /portfolio-2/project-four-yjynj-npz8d        /gallery/                              301
 /portfolio-2/project-five-jkmzy-5nwr7        /gallery/                              301
 /portfolio-2/project-six-sz8wl-wtzg5         /gallery/                              301
+
+# ── Gaps found 2026-12-06 (Squarespace vs new site comparison) ───────────────
+/site-assessment                             /site-assessment/                      301
+/blog/negative-gearing-changes-modular-homes-investors  /blog/negative-gearing-changes-modular-homes-investors/  301
+/blog/tag/*                                  /blog/                                 301
+/blog/category/*                             /blog/                                 301
+/tiny-houses-1                               /tiny-houses-on-wheels/                301
+/tiny-houses-1/*                             /tiny-houses-on-wheels/                301
