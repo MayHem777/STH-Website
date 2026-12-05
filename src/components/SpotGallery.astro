@@ -6,7 +6,7 @@ import { spotsWithPrefix, SHOW_SPOT_NUMBERS } from '../lib/photos';
 // group: photo viewer group; model pages pass 'gallery' so the top photo and the gallery page through together.
 // alts: alt text by the photo a spot shows today (from the model's gallery list); falls back to "<alt> <n>".
 // extra: more photos shown after the spots in the same grid and viewer (the gallery page passes the old Squarespace photos).
-export interface Props { prefix: string; title?: string; alt: string; group?: string; alts?: Record<string, string>; extra?: { src: string; width: number; height: number }[]; }
+export interface Props { prefix: string; title?: string; alt: string; group?: string; alts?: Record<string, string>; extra?: { src: string; width: number; height: number; alt?: string }[]; }
 const { prefix, title, alt, group = prefix, alts = {}, extra = [] } = Astro.props;
 const all = spotsWithPrefix(prefix);
 // Empty numbered spots show as placeholders on preview builds only, and never when extra photos fill the grid
@@ -24,7 +24,7 @@ const shown = all.filter((s) => s.src || (SHOW_SPOT_NUMBERS && extra.length === 
           <div class="spot-gallery__empty" data-spot={s.n} data-spot-empty=""><span>Photo {String(s.n).padStart(3, '0')}</span></div>
         ))}
         {extra.map((p, i) => (
-          <a href={p.src} data-lightbox={group}><img src={p.src} width={p.width} height={p.height} loading={shown.length + i < 8 ? 'eager' : 'lazy'} decoding="async" alt={`${alt} ${shown.length + i + 1}`} /></a>
+          <a href={p.src} data-lightbox={group}><img src={p.src} width={p.width} height={p.height} loading={shown.length + i < 8 ? 'eager' : 'lazy'} decoding="async" alt={p.alt || `${alt} ${shown.length + i + 1}`} /></a>
         ))}
       </div>
     </div>
