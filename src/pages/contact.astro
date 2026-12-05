@@ -291,6 +291,59 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       return bad;
     }
 
+    /* Meta advanced matching + FormSubmitAll (2026-11-21; same block as sth-tracking-fix pages/contact.html and the
+       ad/site-assessment pages in src/landing/: keep in sync). On a successful submit email, phone, first/last name and
+       postcode are SHA-256 hashed in the browser and attached to the pixel with fbq('init', <same pixel id>, userData):
+       no second PageView. FormSubmitAll is reporting only. This form never sets sth_conv. */
+    var STH_PIXEL_ID = '1050187050868855';
+    function sthSha256(v) {
+      v = String(v || '').trim().toLowerCase();
+      if (!v || !(window.crypto && crypto.subtle && window.TextEncoder)) { return Promise.resolve(''); }
+      try {
+        return crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function (buf) {
+          return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+        }, function () { return ''; });
+      } catch (e) { return Promise.resolve(''); }
+    }
+    /* Australian phone in +61 form, then without the '+' (Meta hashes country code + digits only):
+       '0412 345 678', '+61 412 345 678', '0061 412 345 678' all give '61412345678'. */
+    function sthPhone61(v) {
+      var d = String(v || '').replace(/\D/g, '');
+      if (d.indexOf('0061') === 0) { d = d.slice(4); }
+      else if (d.indexOf('61') === 0 && d.length === 11) { d = d.slice(2); }
+      d = d.replace(/^0+/, '');
+      return d ? '61' + d : '';
+    }
+    /* Postcode from a free-text suburb/address: the last 4-digit group with a word before it ('Cooroy QLD 4563'),
+       or the field on its own ('4563'). '12 Smith St' or '1234 Main Rd' give none: that is a street number. */
+    function sthPostcode(v) {
+      v = String(v || '').trim();
+      if (/^\d{4}$/.test(v)) { return v; }
+      var re = /\b\d{4}\b/g, m, pc = '';
+      while ((m = re.exec(v))) { if (/[a-z]/i.test(v.slice(0, m.index))) { pc = m[0]; } }
+      return pc;
+    }
+    /* 'Sarah van der Berg' -> first 'Sarah', last 'van der Berg' (one word = first name only). */
+    function sthSplitName(full) {
+      var p = String(full || '').trim().split(/\s+/).filter(Boolean);
+      return { first: p[0] || '', last: p.slice(1).join(' ') };
+    }
+    /* Resolves to {em, ph, fn, ln, zp}, hashed, with only the fields that have a value. Never rejects. */
+    function sthUserData(raw) {
+      var keys = ['em', 'ph', 'fn', 'ln', 'zp'];
+      var vals = [raw.email, sthPhone61(raw.phone), raw.first, raw.last, sthPostcode(raw.location)];
+      return Promise.all(vals.map(sthSha256)).then(function (h) {
+        var ud = {}; keys.forEach(function (k, i) { if (h[i]) { ud[k] = h[i]; } }); return ud;
+      }, function () { return {}; });
+    }
+    function sthMetaSubmitted(ud, budget, page) {
+      if (typeof fbq !== 'function') { return; }
+      try {
+        if (ud && Object.keys(ud).length) { fbq('init', STH_PIXEL_ID, ud); }
+        fbq('trackCustom', 'FormSubmitAll', { budget: budget || '', page: page });
+      } catch (e) {}
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       submitErr.hidden = true;
@@ -339,6 +392,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       var ctx = (window.STHLead && window.STHLead.hubspotContext()) || { pageUri: window.location.href, pageName: document.title };
       var payload = { fields: fields, context: ctx };
 
+      var udPromise = sthUserData({ email: email.value, phone: phone.value, first: firstname.value,
+        last: lastname.value, location: address.value });
+      var budgetEl = form.querySelector('[name="approximate_budget"]');
+      var budget = budgetEl && !budgetEl.closest('.form-field').hidden ? budgetEl.value : '';
+
       fetch(HS, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) {
           if (r.ok) {
@@ -348,7 +406,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 firstName: firstname.value.trim(), lastName: lastname.value.trim(), email: email.value.trim()
               }));
             } catch (e) { /* storage blocked: they type their details in */ }
-            window.location.href = '/contact/thank-you/';
+            udPromise.then(function (ud) {
+              sthMetaSubmitted(ud, budget, 'contact');
+              setTimeout(function () { window.location.href = '/contact/thank-you/'; }, 300);  // lets the FormSubmitAll beacon leave
+            });
           } else {
             btn.disabled = false; btn.textContent = orig;
             submitErr.hidden = false;
