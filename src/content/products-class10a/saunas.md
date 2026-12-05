@@ -43,7 +43,7 @@ models:
     floorPlan: "/images/saunas/C-thermal-suite.png"
   - name: "Social"
     image: "/images/saunas/social-hero.webp"
-    imageAlt: "Social sauna house with double glass doors, U-shaped benches and a poolside deck at dusk"
+    imageAlt: "Social sauna house at dusk with a glass wall and glass door into the lit hot room, cedar double doors to the change room, and a poolside deck"
     blurb: "A sauna house for families, acreage and retreats. U-shaped benches for up to eight, entered by a glass door straight off the deck, with cedar double doors into a separate change room with shower and vanity. Travels as an oversize load."
     size: "6.0 × 3.5 m module"
     area: "6-8 people · hot room about 2.9 × 3.3 m"
