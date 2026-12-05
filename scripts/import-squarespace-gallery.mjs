@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import sharp from 'sharp';
+import { fileURLToPath } from 'node:url';
 
 const PAGE = 'https://www.sunshinetinyhouses.com.au/gallery';
 const OUT = new URL('../public/images/gallery/', import.meta.url);
@@ -58,7 +59,7 @@ for (const [i, u] of urls.entries()) {
   seen.add(hash);
   const n = String(items.length + 1).padStart(3, '0');
   const info = await sharp(buf).rotate().resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: 78 }).toFile(new URL(`${n}.webp`, OUT));
+    .webp({ quality: 78 }).toFile(fileURLToPath(new URL(`${n}.webp`, OUT)));
   const original = decodeURIComponent(base.split('/').pop().replace(/\+/g, ' '));
   items.push({ src: `/images/gallery/${n}.webp`, width: info.width, height: info.height, original });
   console.log(`  ${n} ${info.width}x${info.height} ${original}`);
