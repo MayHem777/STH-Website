@@ -20,7 +20,7 @@ const steps = [
   { t: 'Send us your site', d: 'A few photos and a short video of where the sauna will go, plus the access from the street. We check crane and truck access, the base and power.' },
   { t: 'Design and approvals', d: 'We confirm the layout, heater, timbers and finishes, give you a fixed quote and look after the Class 10a and plumbing approvals.' },
   { t: 'Built in our factory', d: 'Your sauna is framed, insulated, lined, benched and wired in our Noosaville factory, out of the weather.' },
-  { t: 'Delivered and craned in', d: 'It arrives complete on a truck and a crane lifts it onto your screw piles or slab, usually in a single day.' },
+  { t: 'Delivered and craned in', d: 'It arrives complete and is lifted onto your screw piles or slab, usually in a single day: by a crane truck where it can reach, or a truck plus a separate mobile crane for harder sites.' },
   { t: 'Connect and first heat', d: 'Your electrician (and plumber for showers and plunges) connects it, and we run the first heat with you.' },
 ];
 
@@ -64,7 +64,7 @@ const options = [
   'Outdoor or indoor shower',
   'Cold plunge and plunge deck',
   'All-Trimdeck exterior to save (front in Trimdeck too)',
-  'Other Colorbond colours, or timber cladding all round',
+  'Other cladding on any or all four walls, for a different look or to match your house',
   'Deeper lie-down benches',
   'Higher ceiling, up to 2.4 m (not recommended)',
   'Speakers and Wi-Fi heater control',
@@ -211,7 +211,7 @@ const slug = (n: string) => n.toLowerCase().replace(/\s+/g, '-');
       <div>
         <h2>Delivered and craned in</h2>
         <img class="side-img" src={crane.src} data-spot={crane.n} alt="A finished modular sauna lifted by a crane with a spreader bar over a fence into a Queensland backyard, guided by two installers in hi-vis" width="1200" height="675" loading="lazy" />
-        <p>Your sauna leaves the factory finished. On delivery day a truck brings it to your street and a mobile crane lifts it over the house or fence and sets it onto its base. Most installs take a day.</p>
+        <p>Your sauna leaves the factory finished. On delivery day it comes on a crane truck, or on a truck with a separate mobile crane when the lift is longer or heavier, depending on your site. The crane lifts it over the house or fence and sets it onto its base. Most installs take a day.</p>
         <h3>What we need from your site</h3>
         <ul class="ticks">
           <li>Room in the street or driveway for the truck and crane to set up</li>

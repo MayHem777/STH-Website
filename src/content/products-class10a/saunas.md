@@ -12,7 +12,7 @@ features:
   - "Delivered complete and craned onto your base"
   - "Traditional electric, wood-fired or infrared heat"
   - "Western red cedar or thermally modified timber linings"
-  - "Cedar front, low-maintenance Colorbond Trimdeck sides and back"
+  - "Cedar front, low-maintenance Colorbond Trimdeck sides and back, or other cladding to match your house"
   - "Change rooms, showers and cold plunges in the same building"
   - "Custom sizes and layouts available"
 specs:
