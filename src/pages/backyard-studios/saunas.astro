@@ -156,7 +156,13 @@ const slug = (n: string) => n.toLowerCase().replace(/\s+/g, '-');
       {models.map((m) => (
         <article class="model-row" id={slug(m.name)}>
           <div class="model-row__media">
-            {m.image && (() => { const pic = photo(m.image, `studio/saunas/model-${slug(m.name)}`); return <img src={pic.src} data-spot={pic.n} alt={m.imageAlt ?? `${m.name} modular sauna`} width="1200" height="675" loading="lazy" />; })()}
+            {m.image && (() => { const pic = photo(m.image, `studio/saunas/model-${slug(m.name)}`); return <img src={pic.src} data-spot={pic.n} alt={m.imageAlt ?? `${m.name} modular sauna`} width="1600" height="900" loading="lazy" />; })()}
+            {m.image2 && (
+              <figure class="model-row__alt">
+                <img src={m.image2} alt={m.image2Alt ?? `${m.name} modular sauna, alternative`} width="1600" height="900" loading="lazy" />
+                {m.image2Caption && <figcaption>{m.image2Caption}</figcaption>}
+              </figure>
+            )}
           </div>
           <div class="model-row__body">
             <h3>{m.name}</h3>
@@ -273,6 +279,9 @@ h2 { margin-bottom: 1rem; }
 .model-row__facts strong { font-size: var(--font-size-xl); }
 .model-row__facts span { color: var(--color-text-muted); }
 .model-row__media img { width: 100%; height: auto; border-radius: var(--radius-card); display: block; }
+.model-row__alt { margin: .75rem 0 0; }
+.model-row__alt img { width: 100%; height: auto; border-radius: var(--radius-card); display: block; }
+.model-row__alt figcaption { font-size: .85rem; color: var(--color-text-muted, #555); margin-top: .35rem; }
 .model-row__plan { grid-column: 1 / -1; max-width: 860px; display: block; border: 1px solid var(--color-border); border-radius: var(--radius-card); overflow: hidden; background: #fff; }
 .model-row__plan img { width: 100%; height: auto; display: block; }
 .small-print { font-size: var(--font-size-sm); color: var(--color-text-muted); margin-top: 1rem; }
