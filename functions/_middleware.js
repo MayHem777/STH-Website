@@ -48,11 +48,7 @@ const REDIRECTS = {
   '/blog/boiling-pot-model-cozy-fun-living': '/blog/',
   '/blog/build-your-dream-tiny-home-on-the-sunshine-coast': '/blog/',
   '/blog/a-deep-dive-into-the-tiny-home-1770-model': '/blog/',
-  '/blog/benefits-of-tiny-homes-for-remote-rural-living': '/blog/',
   '/blog/customizing-your-dream-tiny-home': '/blog/',
-  '/blog/tiny-living-maximizing-small-spaces': '/blog/',
-  '/blog/tiny-vs-traditional-homes-a-comparative-analysis': '/blog/',
-  '/blog/the-financial-benefits-of-downsizing-to-a-tiny-house': '/blog/',
   '/blog/2023-tiny-home-design-trends': '/blog/',
   '/blog/tinyhousedreamhome': '/blog/',
   '/blog/choosingtinyhomeliving': '/blog/',
@@ -85,6 +81,13 @@ const REDIRECTS = {
   '/site-assessment': '/site-assessment/',
   '/blog/negative-gearing-changes-modular-homes-investors': '/blog/negative-gearing-changes-modular-homes-investors/',
   '/tiny-houses-1': '/tiny-houses-on-wheels/',
+  // Old posts restored 2026-12-06 because they still get Search Console clicks; old Squarespace pages with clicks and no page
+  '/blog/benefits-of-tiny-homes-for-remote-rural-living': '/blog/benefits-of-tiny-homes-for-remote-rural-living/',
+  '/blog/tiny-vs-traditional-homes-a-comparative-analysis': '/blog/tiny-vs-traditional-homes-a-comparative-analysis/',
+  '/blog/tiny-living-maximizing-small-spaces': '/blog/tiny-living-maximizing-small-spaces/',
+  '/blog/the-financial-benefits-of-downsizing-to-a-tiny-house': '/blog/the-financial-benefits-of-downsizing-to-a-tiny-house/',
+  '/granny-flats-noosa': '/sunshine-coast-tiny-homes/',
+  '/tiny-homes-australia': '/tiny-houses-on-wheels/',
   '/thow-vs-class-1a-modular': '/thow-vs-class-1a-modular/',
 };
 
