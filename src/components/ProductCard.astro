@@ -22,7 +22,7 @@ const pic = photo(image, spotKey);
 <a href={href} class="product-card">
   <div class="product-card__image-wrap">
     {pic.src ? (
-      <img src={pic.src} data-spot={pic.n} alt={imageAlt ?? title} width="480" height="320" loading="lazy" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" />
+      <img src={pic.src} data-spot={pic.n} alt={imageAlt ?? title} width="480" height="320" loading="lazy" sizes="(max-width: 600px) 50vw, (max-width: 1024px) 50vw, 400px" />
     ) : (
       <div class="product-card__placeholder" aria-hidden="true" data-spot={SHOW_SPOT_NUMBERS ? pic.n : undefined} data-spot-empty={SHOW_SPOT_NUMBERS && pic.n ? '' : undefined}></div>
     )}
@@ -126,5 +126,17 @@ const pic = photo(image, spotKey);
   font-weight: 700;
   color: var(--color-primary);
   transition: gap var(--transition-fast);
+}
+
+/* Phones: listings show two cards per row (visual review 2026-12-06), so the card drops its blurb
+   and "Learn more" (the whole card is the link) and keeps the name, rooms and price. */
+@media (max-width: 600px) {
+  .product-card__body { padding: 0.75rem 0.8rem 0.9rem; }
+  .product-card__title { font-size: 1rem; margin-bottom: 0.3rem; }
+  .product-card__rooms { font-size: var(--font-size-xs); margin: 0 0 0.3rem; }
+  .product-card__facts { font-size: var(--font-size-xs); flex-direction: column; gap: 0.1rem; margin-bottom: 0; }
+  .product-card__desc, .product-card__cta { display: none; }
+  .product-card__badge { top: 0.5rem; left: 0.5rem; font-size: 0.62rem; padding: 0.2rem 0.45rem; }
+  .product-card__soon { right: .5rem; bottom: .5rem; font-size: 0.62rem; }
 }
 </style>

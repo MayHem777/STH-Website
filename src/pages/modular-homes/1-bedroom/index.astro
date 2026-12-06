@@ -18,9 +18,13 @@ import { roomsLine } from '../../../lib/rooms';
 >
 
   <Hero
+    variant="split"
+    image={products[0]?.data.heroImage}
+    spotKey={products[0] ? `modular/${products[0].id}/main` : undefined}
+    imageAlt={products[0]?.data.heroImageAlt}
     title="1 Bedroom Modular Homes"
     subtitle="Your own personal sanctuary. Browse all of our 1-bedroom modular home models below."
-    ctaText="Contact Now"
+    ctaText="Get a free quote"
     ctaHref="/contact/"
     secondaryCtaText="All Modular Homes"
     secondaryCtaHref="/modular-homes/"
@@ -58,5 +62,5 @@ import { roomsLine } from '../../../lib/rooms';
   gap: 1.5rem;
 }
 @media (max-width: 1100px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .products-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .products-grid { gap: .75rem; } }
 </style>

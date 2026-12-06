@@ -1,7 +1,7 @@
 ---
 export interface Props {
   href: string;
-  variant?: 'primary' | 'secondary' | 'ghost' | 'light';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'light' | 'accent';
   size?: 'default' | 'lg';
   class?: string;
 }
@@ -61,6 +61,18 @@ const { href, variant = 'primary', size = 'default', class: className } = Astro.
 .btn--secondary:hover {
   background-color: var(--color-primary);
   color: #fff;
+  transform: translateY(-2px);
+}
+
+/* gold button: the main action on green or dark sections (dark text on gold passes WCAG, 7.8:1) */
+.btn--accent {
+  background-color: var(--color-accent);
+  color: var(--color-surface-dark);
+  border: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+.btn--accent:hover {
+  background-color: #d6bb85;
   transform: translateY(-2px);
 }
 

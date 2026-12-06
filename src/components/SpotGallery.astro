@@ -20,12 +20,12 @@ const shown = all.filter((s) => s.src || (SHOW_SPOT_NUMBERS && extra.length === 
       {title && <h2>{title}</h2>}
       <div class="spot-gallery__grid">
         {shown.map((s, i) => s.src ? (
-          <a href={s.src} data-lightbox={group}><img src={s.src} data-spot={s.n} alt={(s.current && alts[s.current]) || `${alt} ${i + 1}`} width="780" height="520" loading="lazy" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" /></a>
+          <a href={s.src} data-lightbox={group}><img src={s.src} data-spot={s.n} alt={(s.current && alts[s.current]) || `${alt} ${i + 1}`} width="780" height="520" loading="lazy" sizes="(max-width: 600px) 50vw, (max-width: 1024px) 50vw, 400px" /></a>
         ) : (
           <div class="spot-gallery__empty" data-spot={s.n} data-spot-empty=""><span>Photo {String(s.n).padStart(3, '0')}</span></div>
         ))}
         {extra.map((p, i) => (
-          <a href={p.src} data-lightbox={group}><img src={p.src} width={p.width} height={p.height} loading={shown.length + i < 4 ? 'eager' : 'lazy'} fetchpriority={shown.length + i === 0 && priority ? 'high' : undefined} decoding="async" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" alt={p.alt || `${alt} ${shown.length + i + 1}`} /></a>
+          <a href={p.src} data-lightbox={group}><img src={p.src} width={p.width} height={p.height} loading={shown.length + i < 4 ? 'eager' : 'lazy'} fetchpriority={shown.length + i === 0 && priority ? 'high' : undefined} decoding="async" sizes="(max-width: 600px) 50vw, (max-width: 1024px) 50vw, 400px" alt={p.alt || `${alt} ${shown.length + i + 1}`} /></a>
         ))}
       </div>
     </div>
@@ -35,5 +35,6 @@ const shown = all.filter((s) => s.src || (SHOW_SPOT_NUMBERS && extra.length === 
 .spot-gallery h2 { margin-bottom: 1.5rem; }
 .spot-gallery__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
 .spot-gallery__grid img, .spot-gallery__empty { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-card-sm); display: block; }
+@media (max-width: 600px) { .spot-gallery__grid { grid-template-columns: 1fr 1fr; gap: .5rem; } } /* phones: two photos per row (visual review 2026-12-06) */
 .spot-gallery__empty { display: flex; align-items: center; justify-content: center; color: var(--color-text-muted); font-weight: 700; }
 </style>

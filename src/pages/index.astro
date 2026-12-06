@@ -7,6 +7,7 @@ import { getCollection } from 'astro:content';
 import { FOUNDED_YEAR, GBP_REVIEWS_URL } from '../config/site';
 import { formatPrice, EX_FACTORY_NOTE } from '../lib/price';
 import { spot, photo } from '../lib/photos';
+import { REVIEWS } from '../data/reviews';
 import { roomsLine } from '../lib/rooms';
 import { modularHref, rangeIds } from '../lib/modular';
 
@@ -63,6 +64,8 @@ const processSteps = [
   { title: 'Install, connections and handover', text: 'We transport and install the finished home, connect services and walk you through every detail.' },
 ];
 
+const teamPic = spot('about/team', '/images/about-workshop.webp');
+const heroPhoto = spot('home/hero', '/images/gallery/modular-home-steel-posts-hillside-051.webp');
 const doorThow = spot('home/door-thow', '/images/thow-dark-on-site.webp');
 const doorModular = spot('home/door-modular', '/images/models/rio-ext.webp');
 
@@ -97,17 +100,31 @@ const class10aProducts = (await getCollection('products-class10a', ({ data }) =>
   description="Modular homes, granny flats and tiny houses on wheels, built in Noosaville and delivered across Queensland. QBCC licensed, Master Builders member. Free quote."
 >
 
-  <!-- Hero: two doors, modular homes first (Mitch 2026-10-17: modular homes lead throughout) -->
-  <section class="home-hero">
-    <div class="container">
+  <!-- Hero photo: a real finished build behind the headline (visual review 2026-12-06) -->
+  <section class="home-top">
+    <div class="home-top__bg" aria-hidden="true">
+      <img src={heroPhoto.src} data-spot={heroPhoto.n} alt="" width="1600" height="1200" loading="eager" fetchpriority="high" sizes="100vw" />
+    </div>
+    <div class="container home-top__inner">
       <p class="home-hero__eyebrow">Sunshine Tiny Houses · Noosaville, Queensland</p>
       <h1 class="home-hero__title">Modular homes and tiny houses on wheels, <em>built by a licensed Queensland builder</em></h1>
       <p class="home-hero__sub">Designed with you, built in our Noosaville factory and delivered anywhere in Australia. We handle the whole project, from the first sketch to handing you the keys.</p>
+      <div class="home-top__actions">
+        <CTAButton href="/contact/" variant="accent" size="lg">Get a free quote</CTAButton>
+        <CTAButton href="tel:+61753158365" variant="ghost" size="lg">Call (07) 5315 8365</CTAButton>
+      </div>
+      <a class="home-top__rating" href={GBP_REVIEWS_URL} target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> 5-star Google reviews</a>
+    </div>
+  </section>
+
+  <!-- Two doors, modular homes first (Mitch 2026-10-17: modular homes lead throughout) -->
+  <section class="home-hero">
+    <div class="container">
       <p class="home-hero__ask">Explore our two ranges of products</p>
       <div class="doors">
         <a class="door" href="/modular-homes/">
           <div class="door__ph">
-            <img src={doorModular.src} data-spot={doorModular.n} alt="A Sunshine Tiny Houses modular home with a timber deck" width="1400" height="1050" loading="eager" fetchpriority="high" sizes="(max-width: 760px) 100vw, 600px" />
+            <img src={doorModular.src} data-spot={doorModular.n} alt="A Sunshine Tiny Houses modular home with a timber deck" width="1400" height="1050" loading="lazy" sizes="(max-width: 760px) 100vw, 600px" />
             <span class="door__tag">Class 1a</span>
           </div>
           <div class="door__body">
@@ -119,7 +136,7 @@ const class10aProducts = (await getCollection('products-class10a', ({ data }) =>
         </a>
         <a class="door" href="/tiny-houses-on-wheels/">
           <div class="door__ph">
-            <img src={doorThow.src} data-spot={doorThow.n} alt="A Sunshine Tiny Houses tiny house on wheels on its trailer" width="1400" height="1050" loading="eager" sizes="(max-width: 760px) 100vw, 600px" />
+            <img src={doorThow.src} data-spot={doorThow.n} alt="A Sunshine Tiny Houses tiny house on wheels on its trailer" width="1400" height="1050" loading="lazy" sizes="(max-width: 760px) 100vw, 600px" />
             <span class="door__tag">6 m to 10 m</span>
           </div>
           <div class="door__body">
@@ -154,8 +171,30 @@ const class10aProducts = (await getCollection('products-class10a', ({ data }) =>
     </div>
   </section>
 
+  <!-- Google reviews (word for word, src/data/reviews.ts) -->
+  <section class="section section--surface reviews">
+    <div class="container">
+      <div class="reviews__head">
+        <div>
+          <div class="eyebrow">Google reviews</div>
+          <h2>What our clients say</h2>
+        </div>
+        <a class="reviews__more" href={GBP_REVIEWS_URL} target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> Read all our reviews on Google &rarr;</a>
+      </div>
+      <ul class="reviews__grid" role="list">
+        {REVIEWS.map((r) => (
+          <li class="review">
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <blockquote><p>{r.text}</p></blockquote>
+            <p class="review__who"><span class="review__avatar" aria-hidden="true">{r.initials}</span><span><strong>{r.name}</strong><span>Google review</span></span></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <!-- How it works -->
-  <section class="section section--surface process">
+  <section class="section process">
     <div class="container">
       <div class="eyebrow">How it works</div>
       <h2>Your journey to a modular house</h2>
@@ -221,6 +260,23 @@ const class10aProducts = (await getCollection('products-class10a', ({ data }) =>
     </div>
   </section>
 
+  <!-- The people and the factory -->
+  <section class="section section--surface factory">
+    <div class="container factory__grid">
+      <a class="factory__photo" href={teamPic.src} data-lightbox="factory"><img src={teamPic.src} data-spot={teamPic.n} alt="The Sunshine Tiny Houses team at work in the Noosaville factory" width="1079" height="1065" loading="lazy" sizes="(max-width: 900px) 100vw, 480px" /></a>
+      <div>
+        <div class="eyebrow">Our factory</div>
+        <h2>Come and see where your home is built</h2>
+        <p>Every home is built under cover at 24 Venture Drive, Noosaville, by our own team. Our managing director has more than 20 years of experience building homes, renovations and extensions across the Sunshine Coast and Brisbane.</p>
+        <p>Visit us Monday to Friday, 7:30 am to 4 pm, or on a Saturday by appointment. You can walk through finished homes, see builds in progress and check the inclusions for yourself.</p>
+        <div class="factory__btns">
+          <CTAButton href="/contact/">Book a factory visit</CTAButton>
+          <CTAButton href="/about/" variant="secondary">About us</CTAButton>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Trust bar -->
   <section class="section--sm trust-bar">
     <div class="container">
@@ -253,7 +309,10 @@ const class10aProducts = (await getCollection('products-class10a', ({ data }) =>
     <div class="container cta-section__inner">
       <h2>Ready to start your tiny home journey?</h2>
       <p>Get a free, no-obligation quote from Queensland's trusted tiny home builder.</p>
-      <CTAButton href="/contact/" variant="ghost">Contact Now</CTAButton>
+      <div class="cta-section__btns">
+        <CTAButton href="/contact/" variant="accent" size="lg">Get a free quote</CTAButton>
+        <CTAButton href="/site-assessment/" variant="ghost" size="lg">Free site assessment</CTAButton>
+      </div>
     </div>
   </section>
 
@@ -270,7 +329,10 @@ const class10aProducts = (await getCollection('products-class10a', ({ data }) =>
 .process__steps h3 { font-size: var(--font-size-xl); }
 .process__steps p { color: var(--color-text-muted); line-height: 1.6; font-size: var(--font-size-sm); }
 @media (max-width: 1100px) { .priced-range__grid, .process__steps { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .priced-range__grid, .process__steps { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .process__steps { grid-template-columns: 1fr; }
+  .priced-range__grid { gap: .75rem; } /* phones: two compact cards per row (cards hide their blurb), all prices still shown */
+}
 .product-lines__grid {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -364,15 +426,16 @@ const class10aProducts = (await getCollection('products-class10a', ({ data }) =>
 
 .trust-bar { border-block: 1px solid var(--color-border); }
 .trust-list {
-  display: flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  justify-items: center;
   gap: 1.5rem;
   list-style: none;
   text-align: center;
 }
 .trust-list li { display: flex; flex-direction: column; gap: 0.25rem; }
 .trust-list { align-items: center; }
+@media (max-width: 760px) { .trust-list { grid-template-columns: 1fr 1fr; } .trust-list__logo { grid-column: 1 / -1; } }
 .trust-list__logo img { width: 150px; height: auto; padding: 6px; } /* full-colour logo on white, clear space kept (MBQ style guide) */
 .trust-list strong { font-size: var(--font-size-base); font-family: var(--font-heading); }
 .trust-list span { font-size: var(--font-size-sm); color: var(--color-text-muted); }
@@ -403,16 +466,16 @@ const class10aProducts = (await getCollection('products-class10a', ({ data }) =>
   .class10a-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
-  .class10a-grid { grid-template-columns: 1fr; }
+  .class10a-grid { gap: .75rem; }
 }
 
 /* ── Home hero: two doors ─────────────────────────────── */
-.home-hero { background: var(--color-banner); color: #fff; padding: 3.5rem 0 3rem; }
+.home-hero { background: var(--color-banner); color: #fff; padding: 2.75rem 0 3rem; }
 .home-hero__eyebrow { font-size: var(--label-size); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--color-accent); margin-bottom: .75rem; }
 .home-hero__title { color: #fff; font-size: var(--font-size-5xl); max-width: 900px; line-height: 1.1; text-wrap: balance; }
 .home-hero__title em { font-style: normal; color: var(--color-accent); }
 .home-hero__sub { color: rgba(255,255,255,.78); font-size: var(--font-size-lg); max-width: 680px; margin-top: 1rem; }
-.home-hero__ask { margin: 2.25rem 0 .9rem; font-weight: 700; font-size: var(--font-size-sm); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.home-hero__ask { margin: 0 0 .9rem; font-weight: 700; font-size: var(--font-size-sm); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.6); }
 .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
 .door { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #262624; border: 1px solid rgba(255,255,255,.08); color: #fff; text-decoration: none; transition: transform .25s, border-color .25s; }
 .door:hover { transform: translateY(-4px); border-color: var(--color-accent-border); }
@@ -446,4 +509,51 @@ const class10aProducts = (await getCollection('products-class10a', ({ data }) =>
   .door:hover, .door:hover .door__ph img { transform: none; }
 }
 .process__btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+/* ── Hero photo ───────────────────────────────────────── */
+.home-top { position: relative; color: #fff; background: #2f362e; overflow: hidden; }
+.home-top__bg { position: absolute; inset: 0; }
+.home-top__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 45%; }
+.home-top__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,36,30,.88) 0%, rgba(30,36,30,.7) 42%, rgba(30,36,30,.15) 78%, rgba(30,36,30,0) 100%); }
+.home-top__inner { position: relative; padding-block: 6rem 5.5rem; min-height: 560px; display: flex; flex-direction: column; justify-content: center; }
+.home-top .home-hero__title { max-width: 760px; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
+.home-top .home-hero__sub { color: rgba(255,255,255,.9); max-width: 600px; }
+.home-top__actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
+.home-top__rating { margin-top: 1.4rem; display: inline-flex; align-items: center; gap: .6rem; color: rgba(255,255,255,.9); font-weight: 600; font-size: .95rem; align-self: flex-start; }
+.home-top__rating:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.stars { color: var(--color-accent); letter-spacing: .12em; }
+@media (max-width: 720px) {
+  /* phones: the photo sits above the text instead of behind it, so the home itself stays visible */
+  .home-top__bg { position: relative; aspect-ratio: 16 / 10; }
+  .home-top__bg img { object-position: 85% 70%; }
+  .home-top__bg::after { background: linear-gradient(180deg, rgba(47,54,46,0) 60%, rgba(47,54,46,1) 100%); }
+  .home-top__inner { padding-block: 1.25rem 2.5rem; min-height: 0; }
+  .home-top__actions { flex-direction: column; align-items: stretch; margin-top: 1.5rem; }
+}
+
+/* ── Reviews ──────────────────────────────────────────── */
+.reviews__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.reviews__head h2 { margin-top: .375rem; }
+.reviews__more { font-weight: 700; color: var(--color-primary); display: inline-flex; gap: .5rem; align-items: center; }
+.reviews__more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.reviews__grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.review { background: #fff; border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 1.6rem 1.5rem 1.4rem; display: flex; flex-direction: column; gap: .9rem; }
+.review:first-child { border-left: 4px solid var(--color-accent); }
+.review blockquote { flex: 1; margin: 0; }
+.review blockquote p { color: var(--color-text-body); line-height: 1.65; font-size: var(--font-size-sm); }
+.review__who { display: flex; align-items: center; gap: .75rem; font-size: var(--font-size-sm); }
+.review__who > span:last-child { display: flex; flex-direction: column; }
+.review__who > span:last-child span { color: var(--color-text-muted); font-size: var(--font-size-xs); }
+.review__avatar { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--color-primary); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .8rem; flex: none; }
+@media (max-width: 900px) { .reviews__grid { grid-template-columns: 1fr; } }
+
+/* ── Factory ──────────────────────────────────────────── */
+.factory__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; align-items: center; }
+.factory__photo { display: block; border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 1 / 1; }
+.factory__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.factory__photo:hover img { transform: scale(1.03); }
+.factory h2 { margin-block: .375rem 1rem; }
+.factory p { color: var(--color-text-body); line-height: 1.7; margin-bottom: 1rem; }
+.factory__btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+@media (max-width: 900px) { .factory__grid { grid-template-columns: 1fr; gap: 1.75rem; } .factory__photo { aspect-ratio: 4 / 3; } }
+.cta-section__btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
 </style>

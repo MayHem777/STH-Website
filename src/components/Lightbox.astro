@@ -79,7 +79,7 @@ html.lb-open { overflow: hidden; }
     e.preventDefault();
     var group = a.dataset.lightbox;
     items = Array.prototype.filter.call(document.querySelectorAll('a[data-lightbox]'), function (x) {
-      return x.dataset.lightbox === group && x.offsetParent !== null; // skip hidden ones
+      return x.dataset.lightbox === group && (x.offsetParent !== null || x.hasAttribute('data-lb-include')); // skip hidden ones, except a gallery album's other photos
     }).filter(function (x, k, all) { // a text link and its picture can point at the same image
       return all.findIndex(function (y) { return y.href === x.href; }) === k;
     });

@@ -15,9 +15,13 @@ const products = (await getCollection('products-class10a', ({ data }) => listed(
 >
 
   <Hero
+    variant="split"
+    image="/images/banksia-office.jpg"
+    spotKey="listing/studios"
+    imageAlt="Black-clad backyard office with glass sliding doors and a timber deck"
     title="Backyard Studios"
     subtitle="Transform your backyard with a purpose-built studio — offices, saunas, and utility rooms crafted to the same quality standard as our homes."
-    ctaText="Contact Now"
+    ctaText="Get a free quote"
     ctaHref="/contact/"
   />
 
@@ -47,5 +51,5 @@ const products = (await getCollection('products-class10a', ({ data }) => listed(
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
 }
-@media (max-width: 768px) { .products-grid { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .products-grid { grid-template-columns: repeat(2, 1fr); gap: .75rem; } }
 </style>

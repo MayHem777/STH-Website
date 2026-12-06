@@ -33,6 +33,10 @@ function add(key, page, where, shows, shape, current) {
   spots.push(s); if (current) seenCurrent.set(ck, s);
 }
 
+add('home/hero', '/', 'Home, top: full-width photo behind the headline (text sits on the left)', 'Wide exterior of a finished modular home with open space or sky on the left', 'wide', '/images/gallery/modular-home-steel-posts-hillside-051.webp');
+add('listing/modular', '/modular-homes/', 'Modular homes page, top: photo beside the heading', 'Best exterior of a finished modular home or granny flat on site', 'landscape', '/images/gallery/backyard-granny-flat-sloping-block-039.webp');
+add('listing/thow', '/tiny-houses-on-wheels/', 'Tiny houses page, top: photo beside the heading', 'Best exterior of a finished tiny house on wheels', 'landscape', '/images/boiling-pot-01.jpg');
+add('listing/studios', '/backyard-studios/', 'Backyard studios page, top: photo beside the heading', 'Best photo of a finished backyard studio or office', 'landscape', '/images/banksia-office.jpg');
 add('home/door-thow', '/', 'Home, top: left panel "Tiny houses on wheels"', 'Best exterior of a finished tiny house on wheels on its trailer', 'landscape', '/images/thow-dark-on-site.webp');
 add('home/door-modular', '/', 'Home, top: right panel "Modular homes & granny flats"', 'Best exterior of a finished modular home on site, ideally with a deck', 'landscape', '/images/models/rio-ext.webp');
 

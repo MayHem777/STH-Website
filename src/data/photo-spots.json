@@ -51,7 +51,7 @@
   "where": "1770: photo gallery 3",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/03.webp"
+  "current": "/images/old/1770/04.webp"
  },
  {
   "n": 7,
@@ -60,7 +60,7 @@
   "where": "1770: photo gallery 4",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/04.webp"
+  "current": "/images/old/1770/05.webp"
  },
  {
   "n": 8,
@@ -69,7 +69,7 @@
   "where": "1770: photo gallery 5",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/05.webp"
+  "current": "/images/old/1770/06.webp"
  },
  {
   "n": 9,
@@ -78,7 +78,7 @@
   "where": "1770: photo gallery 6",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/06.webp"
+  "current": "/images/old/1770/07.webp"
  },
  {
   "n": 10,
@@ -87,7 +87,7 @@
   "where": "1770: photo gallery 7",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/07.webp"
+  "current": "/images/old/1770/08.webp"
  },
  {
   "n": 11,
@@ -96,7 +96,7 @@
   "where": "1770: photo gallery 8",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/08.webp"
+  "current": "/images/old/1770/09.webp"
  },
  {
   "n": 12,
@@ -105,7 +105,7 @@
   "where": "1770: photo gallery 9",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/09.webp"
+  "current": "/images/old/1770/10.webp"
  },
  {
   "n": 13,
@@ -114,7 +114,7 @@
   "where": "1770: photo gallery 10",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/10.webp"
+  "current": "/images/old/1770/12.webp"
  },
  {
   "n": 14,
@@ -123,7 +123,7 @@
   "where": "1770: photo gallery 11",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/11.webp"
+  "current": "/images/old/1770/13.webp"
  },
  {
   "n": 15,
@@ -132,7 +132,7 @@
   "where": "1770: photo gallery 12",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/12.webp"
+  "current": "/images/old/1770/14.webp"
  },
  {
   "n": 16,
@@ -141,7 +141,7 @@
   "where": "1770: photo gallery 13",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/13.webp"
+  "current": "/images/old/1770/15.webp"
  },
  {
   "n": 17,
@@ -150,7 +150,7 @@
   "where": "1770: photo gallery 14",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/14.webp"
+  "current": "/images/old/1770/16.webp"
  },
  {
   "n": 18,
@@ -159,7 +159,7 @@
   "where": "1770: photo gallery 15",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/15.webp"
+  "current": "/images/old/1770/17.webp"
  },
  {
   "n": 19,
@@ -168,7 +168,7 @@
   "where": "1770: photo gallery 16",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/16.webp"
+  "current": "/images/old/1770/18.webp"
  },
  {
   "n": 20,
@@ -177,7 +177,7 @@
   "where": "1770: photo gallery 17",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/17.webp"
+  "current": "/images/old/1770/19.webp"
  },
  {
   "n": 21,
@@ -186,7 +186,7 @@
   "where": "1770: photo gallery 18",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/18.webp"
+  "current": "/images/old/1770/20.webp"
  },
  {
   "n": 22,
@@ -195,7 +195,7 @@
   "where": "1770: photo gallery 19",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/19.webp"
+  "current": "/images/old/1770/21.webp"
  },
  {
   "n": 23,
@@ -204,7 +204,8 @@
   "where": "1770: photo gallery 20",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/20.webp"
+  "current": "/images/old/1770/20.webp",
+  "retired": true
  },
  {
   "n": 24,
@@ -213,7 +214,8 @@
   "where": "1770: photo gallery 21",
   "shows": "1770, inside or out (today's photo is from the old website)",
   "shape": "landscape",
-  "current": "/images/old/1770/21.webp"
+  "current": "/images/old/1770/21.webp",
+  "retired": true
  },
  {
   "n": 25,
@@ -3850,5 +3852,86 @@
   "where": "Delivery page, \"Tiny house delivery\" photo 6",
   "shows": "Handover: finished tiny house on site",
   "shape": "landscape"
+ },
+ {
+  "n": 429,
+  "key": "home/hero",
+  "page": "/",
+  "where": "Home, top: full-width photo behind the headline (text sits on the left)",
+  "shows": "Wide exterior of a finished modular home with open space or sky on the left",
+  "shape": "wide",
+  "current": "/images/gallery/modular-home-steel-posts-hillside-051.webp"
+ },
+ {
+  "n": 430,
+  "key": "blog/benefits-of-tiny-homes-for-remote-rural-living/hero",
+  "page": "/blog/benefits-of-tiny-homes-for-remote-rural-living/",
+  "where": "Blog: \"The Benefits of Tiny Homes for Remote and Rural Living\" top photo",
+  "shows": "Photo that fits the article",
+  "shape": "wide",
+  "current": "/images/gallery/tiny-house-green-orchard-197.webp"
+ },
+ {
+  "n": 431,
+  "key": "blog/negative-gearing-changes-modular-homes-investors/hero",
+  "page": "/blog/negative-gearing-changes-modular-homes-investors/",
+  "where": "Blog: \"Negative Gearing Has Changed: Why Modular Homes Still Work for Investors\" top photo",
+  "shows": "Photo that fits the article",
+  "shape": "wide",
+  "current": "/images/models/rio-ext.webp"
+ },
+ {
+  "n": 432,
+  "key": "blog/the-financial-benefits-of-downsizing-to-a-tiny-house/hero",
+  "page": "/blog/the-financial-benefits-of-downsizing-to-a-tiny-house/",
+  "where": "Blog: \"The Financial Benefits of Downsizing to a Tiny House\" top photo",
+  "shows": "Photo that fits the article",
+  "shape": "wide",
+  "current": "/images/gallery/tiny-house-kitchen-living-166.webp"
+ },
+ {
+  "n": 433,
+  "key": "blog/tiny-living-maximizing-small-spaces/hero",
+  "page": "/blog/tiny-living-maximizing-small-spaces/",
+  "where": "Blog: \"Tiny Living: Maximizing Small Spaces\" top photo",
+  "shows": "Photo that fits the article",
+  "shape": "wide",
+  "current": "/images/gallery/tiny-house-loft-ladder-living-126.webp"
+ },
+ {
+  "n": 434,
+  "key": "blog/tiny-vs-traditional-homes-a-comparative-analysis/hero",
+  "page": "/blog/tiny-vs-traditional-homes-a-comparative-analysis/",
+  "where": "Blog: \"Tiny Houses vs Traditional Homes: A Comparative Analysis\" top photo",
+  "shows": "Photo that fits the article",
+  "shape": "wide",
+  "current": "/images/gallery/tiny-house-black-cladding-coastal-181.webp"
+ },
+ {
+  "n": 435,
+  "key": "listing/modular",
+  "page": "/modular-homes/",
+  "where": "Modular homes page, top: photo beside the heading",
+  "shows": "Best exterior of a finished modular home or granny flat on site",
+  "shape": "landscape",
+  "current": "/images/gallery/backyard-granny-flat-sloping-block-039.webp"
+ },
+ {
+  "n": 436,
+  "key": "listing/thow",
+  "page": "/tiny-houses-on-wheels/",
+  "where": "Tiny houses page, top: photo beside the heading",
+  "shows": "Best exterior of a finished tiny house on wheels",
+  "shape": "landscape",
+  "current": "/images/boiling-pot-01.jpg"
+ },
+ {
+  "n": 437,
+  "key": "listing/studios",
+  "page": "/backyard-studios/",
+  "where": "Backyard studios page, top: photo beside the heading",
+  "shows": "Best photo of a finished backyard studio or office",
+  "shape": "landscape",
+  "current": "/images/banksia-office.jpg"
  }
 ]
