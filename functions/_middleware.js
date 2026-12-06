@@ -81,6 +81,11 @@ const REDIRECTS = {
   '/portfolio-2/project-four-yjynj-npz8d': '/gallery/',
   '/portfolio-2/project-five-jkmzy-5nwr7': '/gallery/',
   '/portfolio-2/project-six-sz8wl-wtzg5': '/gallery/',
+  // Gaps found 2026-12-06 (Squarespace vs new site comparison)
+  '/site-assessment': '/site-assessment/',
+  '/blog/negative-gearing-changes-modular-homes-investors': '/blog/negative-gearing-changes-modular-homes-investors/',
+  '/tiny-houses-1': '/tiny-houses-on-wheels/',
+  '/thow-vs-class-1a-modular': '/thow-vs-class-1a-modular/',
 };
 
 export async function onRequest(context) {
@@ -102,13 +107,28 @@ export async function onRequest(context) {
   // '/contact' → '/contact/' would also match a request for '/contact/'
   // and redirect it to itself in an infinite loop. Never redirect when
   // the request already IS the target.
+  // The query string is kept on every internal redirect, so utm_* / gclid / fbclid survive
+  // (e.g. the Instagram bio link /contact?utm_source=instagram…, cutover checklist item 16).
+  const to = (dest) => {
+    const u = new URL(dest, url.origin);
+    if (u.origin === url.origin && url.search) u.search = url.search;
+    return Response.redirect(u.href, 301);
+  };
   const target = REDIRECTS[path];
   if (target && target !== url.pathname) {
-    return Response.redirect(new URL(target, url.origin).href, 301);
+    return to(target);
   }
   if (path.startsWith('/modulars/')) {
     // Old /modulars/<page> URLs don't map 1:1 to the new model pages (e.g. Rio is under /1-bedroom/)
-    return Response.redirect(new URL('/modular-homes/', url.origin).href, 301);
+    return to('/modular-homes/');
+  }
+  if (path.startsWith('/blog/tag/') || path.startsWith('/blog/category/')) {
+    // Squarespace blog tag/category listings (/blog/tag/granny+flats etc.): the new blog has no tag pages
+    return to('/blog/');
+  }
+  if (path.startsWith('/tiny-houses-1/')) {
+    // Squarespace menu folder
+    return to('/tiny-houses-on-wheels/');
   }
 
   const response = await context.next();

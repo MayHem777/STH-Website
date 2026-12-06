@@ -11,6 +11,7 @@ export default defineConfig({
         !page.includes('/admin/') &&
         !page.includes('/google-ads-offer/') &&
         !page.includes('/meta-ads-offer/') &&
+        !page.includes('/site-assessment/') &&
         !page.includes('/privacy-policy/') &&
         !page.includes('/contact/thank-you/') &&
         !page.includes('/thank-you/') &&

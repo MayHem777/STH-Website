@@ -4,8 +4,8 @@ tagline: "Your vision, our craftsmanship."
 description: "We specialise in custom tiny house on wheels designs tailored to your lifestyle, block and budget. Let's build something unique together."
 draft: false
 order: 8
-heroImage: "/images/workshop-recent-1.jpeg"
-heroImageAlt: "Custom Design & Build tiny house on wheels: white weatherboards and timber verandah"
+heroImage: "/images/gallery/tiny-house-black-timber-cladding-165.webp"
+heroImageAlt: "Custom tiny house on wheels with black and timber cladding, built by Sunshine Tiny Houses"
 features:
   - "Full custom floor plan — designed around your life"
   - "Choice of cladding, roofing, windows and joinery"

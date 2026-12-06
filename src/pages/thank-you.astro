@@ -59,6 +59,11 @@ import BookCall from '../components/BookCall.astro';
     if (!conv || !conv.event_id || age < 0 || age > MAX_AGE_MS) { return; }
 
     if (typeof window.fbq === 'function') {
+      // Advanced matching (2026-11-21, sth-tracking-fix): the landing page leaves the hashed em/ph/fn/ln/zp in
+      // sth_conv.ud. Re-calling init on the same pixel only attaches them (no second PageView).
+      if (conv.ud && typeof conv.ud === 'object' && Object.keys(conv.ud).length) {
+        window.fbq('init', '1050187050868855', conv.ud);
+      }
       window.fbq('track', 'Lead', {}, { eventID: conv.event_id });
     }
     window.gtag('event', 'conversion', {

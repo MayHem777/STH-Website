@@ -1,0 +1,23 @@
+---
+// Free site assessment landing page: copied 6 Dec 2026 from sth-tracking-fix pages/site-assessment.html
+// (live today at /site-assessment through the sth-landing loader) into src/landing/site-assessment.html.
+// Edit that file. Photos are numbered spots shared with the Meta ad page (see PHOTOS.md).
+import fs from 'node:fs';
+import path from 'node:path';
+import LandingLayout from '../layouts/LandingLayout.astro';
+import { spot } from '../lib/photos';
+
+const raw = fs.readFileSync(path.resolve('src/landing/site-assessment.html'), 'utf8');
+const html = raw
+  .replace(/src="__SPOT_([^_"]+(?:_[^_"]+)*)__"/g, (_, key) => { const s = spot(key); return `src="${s.src}" data-spot="${s.n ?? ''}"`; })
+  .replace(/__SPOTURL_([a-z0-9/-]+)__/g, (_, key) => spot(key).src ?? '')
+  .replace(/__SPOTN_([a-z0-9/-]+)__/g, (_, key) => String(spot(key).n ?? ''));
+---
+<LandingLayout
+  title={"Free Site Assessment — Sunshine Tiny Houses"}
+  description={"Find out what you can build on your block. Send us your address and we'll check council rules, setbacks and access for a granny flat or modular home. Free, no obligation."}
+  noindex={true}
+  ownHeader={true}
+>
+  <Fragment set:html={html} />
+</LandingLayout>

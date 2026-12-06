@@ -17,7 +17,11 @@ const byKey = new Map<string, Spot>(SPOTS.map((s) => [s.key, s]));
 const byCurrent = new Map<string, Spot>();
 for (const s of SPOTS) if (s.current && !byCurrent.has(s.current)) byCurrent.set(s.current, s);
 
-export const SHOW_SPOT_NUMBERS = import.meta.env.CF_PAGES_BRANCH !== 'main';
+// 'public-preview' is a copy of the latest work built exactly like the public site (no numbers, no
+// preview-only models) so Mitch can see what visitors will see: https://public-preview.sth-website.pages.dev
+// (still noindex: only main builds are indexed, see SEOHead.astro and functions/_middleware.js).
+export const LOOKS_LIKE_PUBLIC_SITE = ['main', 'public-preview'].includes(import.meta.env.CF_PAGES_BRANCH ?? '');
+export const SHOW_SPOT_NUMBERS = !LOOKS_LIKE_PUBLIC_SITE;
 
 function replacement(n: number): string | undefined {
   for (const ext of ['webp', 'jpg', 'jpeg', 'png']) {

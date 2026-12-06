@@ -1,8 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SpotGallery from '../components/SpotGallery.astro';
+import fs from 'node:fs';
+import path from 'node:path';
 import { spotsWithPrefix, SHOW_SPOT_NUMBERS } from '../lib/photos';
-const hasPhotos = SHOW_SPOT_NUMBERS || spotsWithPrefix('gallery/').some((s) => s.src);
+// The photos from the old Squarespace gallery (scripts/import-squarespace-gallery.mjs writes this list).
+// Each photo is sorted into modular or tiny house ('type') and shown after Nat's numbered spots in that section; until the import has run the list doesn't exist and nothing shows.
+const archiveFile = path.resolve('src/data/gallery-archive.json');
+const archive: { src: string; width: number; height: number; alt: string; type: 'modular' | 'thow' }[] =
+  fs.existsSync(archiveFile) ? JSON.parse(fs.readFileSync(archiveFile, 'utf8')) : [];
+const hasPhotos = SHOW_SPOT_NUMBERS || archive.length > 0 || spotsWithPrefix('gallery/').some((s) => s.src);
 ---
 
 <BaseLayout
@@ -20,8 +27,8 @@ const hasPhotos = SHOW_SPOT_NUMBERS || spotsWithPrefix('gallery/').some((s) => s
   </section>
 
   <!-- Two sections, modular homes first (Mitch 2026-10-17). Each shows only once it has photos. -->
-  <SpotGallery prefix="gallery/modular-" title="Class 1a modular homes" alt="Sunshine Tiny Houses Class 1a modular home, photo" />
-  <SpotGallery prefix="gallery/thow-" title="Tiny houses on wheels" alt="Sunshine Tiny Houses tiny house on wheels, photo" />
+  <SpotGallery prefix="gallery/modular-" title="Class 1a modular homes" alt="Sunshine Tiny Houses Class 1a modular home, photo" extra={archive.filter((p) => p.type === 'modular')} />
+  <SpotGallery prefix="gallery/thow-" title="Tiny houses on wheels" alt="Sunshine Tiny Houses tiny house on wheels, photo" extra={archive.filter((p) => p.type === 'thow')} />
 
   {!hasPhotos && (
   <section class="section">
