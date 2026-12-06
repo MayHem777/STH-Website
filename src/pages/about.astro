@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { GBP_PLACE_ID, GBP_REVIEWS_URL } from '../config/site';
 
-const PLACE_ID = 'ChIJ_ZsOPnJ5k2sRFUIODm2zP4k';
+const PLACE_ID = GBP_PLACE_ID;
 const API_KEY = import.meta.env.GOOGLE_PLACES_API_KEY;
 
 let reviews = [];
@@ -146,6 +147,7 @@ const teamPic = spot('about/team', '/images/about-workshop.webp');
           </div>
         ))}
       </div>
+      <p class="reviews-more"><a href={GBP_REVIEWS_URL} target="_blank" rel="noopener">Read all our reviews on Google ↗</a></p>
     </div>
   </section>
 
@@ -223,6 +225,8 @@ h2 { margin-bottom: 1rem; }
 /* CTA */
 .about-cta { text-align: center; }
 .about-cta p { color: var(--color-text-body); margin: 0 auto 2rem; max-width: 600px; }
+.reviews-more { margin-top: 2rem; text-align: center; }
+.reviews-more a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .about-cta__btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 .btn { display: inline-block; padding: .9rem 2rem; border-radius: 8px; font-weight: 700; font-size: 1rem; font-family: var(--font-heading); cursor: pointer; transition: background .2s, transform .15s; text-align: center; }
 .btn--primary { background: var(--color-primary); color: #fff; }

@@ -22,7 +22,7 @@ const pic = photo(image, spotKey);
 <a href={href} class="product-card">
   <div class="product-card__image-wrap">
     {pic.src ? (
-      <img src={pic.src} data-spot={pic.n} alt={imageAlt ?? title} width="480" height="320" loading="lazy" />
+      <img src={pic.src} data-spot={pic.n} alt={imageAlt ?? title} width="480" height="320" loading="lazy" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" />
     ) : (
       <div class="product-card__placeholder" aria-hidden="true" data-spot={SHOW_SPOT_NUMBERS ? pic.n : undefined} data-spot-empty={SHOW_SPOT_NUMBERS && pic.n ? '' : undefined}></div>
     )}

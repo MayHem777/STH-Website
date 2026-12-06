@@ -1,4 +1,5 @@
 ---
+import { GBP_MAPS_URL, GBP_REVIEWS_URL } from '../config/site';
 const PRODUCT_LINKS = [
   { label: 'Modular Homes & Granny Flats', href: '/modular-homes/' },
   { label: 'Our Modular Process', href: '/modular-homes/our-process/' },
@@ -21,6 +22,14 @@ const INFO_LINKS = [
   { label: 'Gallery', href: '/gallery/' },
 ];
 
+// Local landing pages (SEO audit 2026-12-06): same addresses as the old Squarespace location pages
+const AREA_LINKS = [
+  { label: 'Sunshine Coast & Noosa', href: '/sunshine-coast-tiny-homes/' },
+  { label: 'Brisbane', href: '/brisbane-tiny-homes/' },
+  { label: 'Gold Coast', href: '/gold-coast-tiny-homes/' },
+  { label: 'Queensland', href: '/queensland-tiny-houses/' },
+];
+
 const year = new Date().getFullYear();
 ---
 
@@ -41,9 +50,10 @@ const year = new Date().getFullYear();
         </a>
         <p class="footer-tagline">Queensland's trusted tiny home builder.</p>
         <address class="footer-contact">
-          <p>24 Venture Drive, Noosaville QLD 4566</p>
+          <p><a href={GBP_MAPS_URL} target="_blank" rel="noopener">24 Venture Drive, Noosaville QLD 4566</a></p>
           <p><a href="tel:+61753158365">(07) 5315 8365</a></p>
           <p><a href="mailto:hello@sunshinetinyhouses.com.au">hello@sunshinetinyhouses.com.au</a></p>
+          <p><a href={GBP_REVIEWS_URL} target="_blank" rel="noopener">★★★★★ Our Google reviews</a></p>
         </address>
         <div class="footer-socials">
           <a href="https://www.instagram.com/sunshinetinyhouses" aria-label="Follow Sunshine Tiny Houses on Instagram" rel="noopener noreferrer" target="_blank">
@@ -104,6 +114,11 @@ const year = new Date().getFullYear();
 
     </div>
 
+    <nav class="footer-areas" aria-label="Areas we build in">
+      <span>Areas we build in:</span>
+      {AREA_LINKS.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+
     <div class="footer-bottom">
       <p>ABN 40 270 427 080 | QBCC Licence #15205110</p>
       <p>&copy; {year} Sunshine Tiny Houses. All rights reserved. <a href="/privacy-policy/">Privacy Policy</a></p>
@@ -122,6 +137,16 @@ const year = new Date().getFullYear();
 .site-footer p {
   color: inherit;
 }
+
+.footer-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  padding-bottom: 1.5rem;
+  font-size: var(--font-size-sm);
+}
+.footer-areas span { opacity: 0.75; }
+.footer-areas a { color: inherit; }
 
 .footer-grid {
   display: grid;

@@ -70,10 +70,10 @@ const REDIRECTS = {
   '/entertainment': '/backyard-studios/',
   '/custom-sauna': '/backyard-studios/saunas/',
   '/tiny-house-trailers': 'https://www.tinytrailers.com.au/',
-  '/sunshine-coast-tiny-homes': '/',
-  '/brisbane-tiny-homes': '/',
-  '/gold-coast-tiny-homes': '/',
-  '/queensland-tiny-houses': '/',
+  '/sunshine-coast-tiny-homes': '/sunshine-coast-tiny-homes/',
+  '/brisbane-tiny-homes': '/brisbane-tiny-homes/',
+  '/gold-coast-tiny-homes': '/gold-coast-tiny-homes/',
+  '/queensland-tiny-houses': '/queensland-tiny-houses/', // location pages rebuilt 2026-12-06 (were → /)
   '/portfolio-2': '/gallery/',
   '/portfolio-2/project-one-ephnc-x3a9g': '/gallery/',
   '/portfolio-2/project-two-llrgk-7zt7c': '/gallery/',
@@ -142,6 +142,18 @@ export async function onRequest(context) {
   headers.set('Permissions-Policy', 'camera=(), microphone=(), payment=()');
   if (host === PRODUCTION_HOST) {
     headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
+
+  // 2b. Browser caching (SEO audit 2026-12-06). Pages' default makes the browser re-check every
+  // file on every visit. /_astro/ files have a content hash in their name, so they never change
+  // and can be kept for a year. Photos can be replaced under the same name (photo spots), so
+  // they are kept a week and refreshed in the background after that.
+  if (response.status === 200) {
+    if (url.pathname.startsWith('/_astro/')) {
+      headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    } else if (/^\/(images|photos)\//.test(url.pathname)) {
+      headers.set('Cache-Control', 'public, max-age=604800, stale-while-revalidate=2592000');
+    }
   }
 
   // 3. Production host: done. Everything else: force noindex.

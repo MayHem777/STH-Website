@@ -1,5 +1,5 @@
 ---
-import { SITE_NAME, FOUNDED_YEAR } from '../config/site';
+import { SITE_NAME, FOUNDED_YEAR, GBP_MAPS_URL } from '../config/site';
 import { spot } from '../lib/photos';
 
 export interface Props {
@@ -32,7 +32,12 @@ const canonicalURL = canonical ?? new URL(Astro.url.pathname, SITE_URL).href;
 // The _middleware.js also patches the tag at runtime for *.pages.dev hosts.
 const isProd = import.meta.env.CF_PAGES_BRANCH === 'main';
 const isNoindex = noindex || !isProd;
-const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+// The brand suffix is added only while the whole title still fits in Google's ~60 characters
+// (SEO audit 2026-12-06): on a long title it pushed the page's own words out of view.
+// The home page always keeps the brand.
+const baseTitle = title.replace(new RegExp(`\\s*[|—–-]\\s*${SITE_NAME}$`), '');
+const withBrand = baseTitle.includes(SITE_NAME) ? baseTitle : `${baseTitle} | ${SITE_NAME}`;
+const fullTitle = withBrand.length <= 60 || Astro.url.pathname === '/' ? withBrand : baseTitle;
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
@@ -80,7 +85,9 @@ const localBusinessSchema = {
     latitude: -26.4077,
     longitude: 153.0426,
   },
+  hasMap: GBP_MAPS_URL,
   sameAs: [
+    GBP_MAPS_URL,
     'https://www.instagram.com/sunshinetinyhouses',
     'https://www.facebook.com/sunshinetinyhouses',
     'https://www.youtube.com/@SunshineTinyHouses',

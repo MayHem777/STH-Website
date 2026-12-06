@@ -36,6 +36,7 @@ export const GET: APIRoute = async () => {
     `- [Backyard studios](${u('/backyard-studios/')})`,
     `- [Council regulations](${u('/council-regulations/')})`,
     `- [Delivery](${u('/delivery/')}), [Off-grid options](${u('/off-grid/')}), [Finance](${u('/finance/')})`,
+    `- Areas: [Sunshine Coast & Noosa](${u('/sunshine-coast-tiny-homes/')}), [Brisbane](${u('/brisbane-tiny-homes/')}), [Gold Coast](${u('/gold-coast-tiny-homes/')}), [Queensland](${u('/queensland-tiny-houses/')})`,
     `- [FAQ](${u('/faq/')}), [About us](${u('/about/')}), [Contact](${u('/contact/')})`,
     `- [Brochure (PDF)](${u('/downloads/sth-brochure.pdf')})`,
     '',

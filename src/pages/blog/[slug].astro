@@ -8,6 +8,11 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+// Other posts, newest first, linked under each post (SEO audit 2026-12-06: posts were only linked from the blog index)
+const related = (await getCollection('blog', ({ data }) => !data.draft))
+  .filter((p) => p.id !== post.id)
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+  .slice(0, 3);
 const { Content } = await render(post);
 const publishDate = post.data.publishDate.toLocaleDateString('en-AU', {
   day: 'numeric', month: 'long', year: 'numeric'
@@ -55,6 +60,8 @@ import { photo } from '../../lib/photos';
             alt={post.data.heroImageAlt ?? post.data.title}
             class="post-hero__img"
             loading="eager"
+            fetchpriority="high"
+            sizes="(max-width: 960px) 100vw, 960px"
           />
         </a>
       </div>
@@ -87,6 +94,14 @@ import { photo } from '../../lib/photos';
           <p>Ready to explore your options?</p>
           <a href="/contact/" class="btn btn--primary">Get a Free Quote</a>
         </div>
+        {related.length > 0 && (
+          <nav class="related" aria-label="More from the blog">
+            <h2>Keep reading</h2>
+            <ul>
+              {related.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>)}
+            </ul>
+          </nav>
+        )}
         <a href="/blog/" class="back-link">← Back to Blog</a>
       </footer>
 
@@ -96,6 +111,10 @@ import { photo } from '../../lib/photos';
 </BaseLayout>
 
 <style>
+.related { margin: 2.5rem 0 1.5rem; }
+.related h2 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+.related ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+.related a { font-weight: 600; color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
 /* The whole photo at its own shape, inside the page width (Mitch 2026-10-21: the full-width
    480 px strip cropped and blew the photo up, the same problem fixed on the model pages). */
 .post-hero {

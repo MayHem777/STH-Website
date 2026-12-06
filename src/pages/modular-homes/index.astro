@@ -97,6 +97,7 @@ import { modularHref } from '../../lib/modular';
         ))}
       </div>
       <p class="price-note">Prices include GST. {EX_FACTORY_NOTE}</p>
+      <p class="read-more">Planning a granny flat? Read <a href="/blog/the-rise-of-modern-modular/">why a granny flat is the ultimate property upgrade</a>, <a href="/blog/how-foundations-work-for-modular-homes/">how modular home foundations work</a> and <a href="/blog/negative-gearing-changes-modular-homes-investors/">what the negative gearing changes mean for investors</a>.</p>
     </div>
   </section>
 
@@ -105,6 +106,8 @@ import { modularHref } from '../../lib/modular';
 </BaseLayout>
 
 <style>
+.read-more { margin-top: 1rem; }
+.read-more a { color: var(--color-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .price-note { margin-top: 1.5rem; font-size: var(--font-size-sm); color: var(--color-text-muted); }
 .products-grid {
   display: grid;
