@@ -48,6 +48,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="council-card">
           <h3>Noosa Shire Council</h3>
           <p>Tiny houses on wheels are treated as <strong>non-fixed structures</strong> under local law. Specific time limits and conditions apply. Contact Noosa Shire Council directly for current permit requirements for your property.</p>
+          <p>Building a Class 1a granny flat instead? <a href="/blog/noosa-council-abolishes-infrastructure-charge/">Noosa scrapped the ~$7,000 infrastructure charge</a> on new secondary dwellings from 1 July 2025.</p>
         </div>
 
         <div class="council-card">
@@ -157,6 +158,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <style>
+.council-card p a { color: var(--color-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .page-hero {
   background: var(--color-banner);
   color: #fff;

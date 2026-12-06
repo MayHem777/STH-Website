@@ -1,0 +1,7 @@
+---
+// Local landing page at the old Squarespace address (SEO audit 2026-12-06). Content: src/data/locations.ts
+import LocationPage from '../components/LocationPage.astro';
+import { LOCATIONS } from '../data/locations';
+const location = LOCATIONS.find((l) => l.slug === 'sunshine-coast-tiny-homes')!;
+---
+<LocationPage location={location} />

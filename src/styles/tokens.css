@@ -3,7 +3,7 @@
   Extracted from landing-page-v6-squarespace-codeblock.html (June 2026)
 */
 
-/* Outfit font is loaded via <link> tags in BaseLayout.astro (preconnect +
+/* Outfit font is self-hosted: @font-face + preload in BaseLayout.astro (was Google Fonts: preconnect +
    stylesheet) instead of a CSS @import, which would create a render-blocking
    request chain (CSS -> font CSS -> font files). */
 

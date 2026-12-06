@@ -54,6 +54,22 @@ export function productSchema(data: ProductData, url: string, category: string) 
     if (!PRICE_SPEC.test(k) && !(k in props)) props[k] = v;
   }
 
+  // No published price (custom builds, backyard studios, Retreat): describe it as a Service.
+  // Google treats a Product with no offers, review or rating as an invalid item in Search Console
+  // (SEO audit 2026-12-06); a Service has no such requirement.
+  if (!offers.length) {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: data.title,
+      description: data.description,
+      serviceType: category,
+      url,
+      provider: { '@id': BUSINESS_ID },
+      areaServed: { '@type': 'Country', name: 'Australia' },
+    };
+  }
+
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -66,8 +82,7 @@ export function productSchema(data: ProductData, url: string, category: string) 
     ...(Object.keys(props).length && {
       additionalProperty: Object.entries(props).map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
     }),
-    // One offer → plain Offer; several (lock-up + turn-key) → each listed; none → no offers (Google flags a priceless Offer)
-    ...(offers.length === 1 && { offers: offers[0] }),
-    ...(offers.length > 1 && { offers }),
+    // One offer → plain Offer; several (lock-up + turn-key) → each listed
+    ...(offers.length === 1 ? { offers: offers[0] } : { offers }),
   };
 }

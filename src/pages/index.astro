@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
 import CTAButton from '../components/CTAButton.astro';
 import { getCollection } from 'astro:content';
-import { FOUNDED_YEAR } from '../config/site';
+import { FOUNDED_YEAR, GBP_REVIEWS_URL } from '../config/site';
 import { formatPrice, EX_FACTORY_NOTE } from '../lib/price';
 import { spot, photo } from '../lib/photos';
 import { roomsLine } from '../lib/rooms';
@@ -93,7 +93,7 @@ const class10aProducts = (await getCollection('products-class10a', ({ data }) =>
 ---
 
 <BaseLayout
-  title="Sunshine Tiny Houses | Queensland Modular Home Builders"
+  title="Tiny Homes, Granny Flats & Modular Homes QLD | Sunshine Tiny Houses"
   description="Modular homes, granny flats and tiny houses on wheels, built in Noosaville and delivered across Queensland. QBCC licensed, Master Builders member. Free quote."
 >
 
@@ -107,7 +107,7 @@ const class10aProducts = (await getCollection('products-class10a', ({ data }) =>
       <div class="doors">
         <a class="door" href="/modular-homes/">
           <div class="door__ph">
-            <img src={doorModular.src} data-spot={doorModular.n} alt="A Sunshine Tiny Houses modular home with a timber deck" width="1400" height="1050" loading="eager" />
+            <img src={doorModular.src} data-spot={doorModular.n} alt="A Sunshine Tiny Houses modular home with a timber deck" width="1400" height="1050" loading="eager" fetchpriority="high" sizes="(max-width: 760px) 100vw, 600px" />
             <span class="door__tag">Class 1a</span>
           </div>
           <div class="door__body">
@@ -119,7 +119,7 @@ const class10aProducts = (await getCollection('products-class10a', ({ data }) =>
         </a>
         <a class="door" href="/tiny-houses-on-wheels/">
           <div class="door__ph">
-            <img src={doorThow.src} data-spot={doorThow.n} alt="A Sunshine Tiny Houses tiny house on wheels on its trailer" width="1400" height="1050" loading="eager" fetchpriority="high" />
+            <img src={doorThow.src} data-spot={doorThow.n} alt="A Sunshine Tiny Houses tiny house on wheels on its trailer" width="1400" height="1050" loading="eager" sizes="(max-width: 760px) 100vw, 600px" />
             <span class="door__tag">6 m to 10 m</span>
           </div>
           <div class="door__body">
@@ -132,7 +132,7 @@ const class10aProducts = (await getCollection('products-class10a', ({ data }) =>
       <ul class="home-hero__trust">
         <li>QBCC Licence 15205110</li>
         <li>Master Builders Queensland member</li>
-        <li>5-star Google reviews</li>
+        <li><a href={GBP_REVIEWS_URL} target="_blank" rel="noopener">5-star Google reviews</a></li>
         <li>Building on the Sunshine Coast for 20+ years</li>
         <li>Australia-wide delivery</li>
       </ul>
@@ -429,6 +429,7 @@ const class10aProducts = (await getCollection('products-class10a', ({ data }) =>
 .door:hover .door__cta { background: var(--color-accent); }
 .home-hero__trust { list-style: none; padding: 0; margin: 1.9rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem 1.75rem; color: rgba(255,255,255,.82); font-weight: 600; font-size: .95rem; }
 .home-hero__trust li { display: flex; align-items: center; gap: .5rem; }
+.home-hero__trust a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .home-hero__trust li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); flex: none; }
 
 /* ── Tiny house range (same grid as the modular range) ── */

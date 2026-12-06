@@ -1,0 +1,172 @@
+---
+// One local landing page (src/data/locations.ts). Used by the four area pages at the old
+// Squarespace addresses (SEO audit 2026-12-06).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from './ProductCard.astro';
+import { getCollection } from 'astro:content';
+import { listed } from '../lib/visible';
+import { formatPrice } from '../lib/price';
+import { roomsLine } from '../lib/rooms';
+import { modularHref, rangeIds } from '../lib/modular';
+import type { Location } from '../data/locations';
+
+export interface Props { location: Location }
+const { location: loc } = Astro.props;
+const SITE_URL = 'https://www.sunshinetinyhouses.com.au';
+const url = `${SITE_URL}/${loc.slug}/`;
+
+// Three modular homes (cheapest Class 1a dwellings first) and three tiny houses on wheels
+const modular = await getCollection('products-modular', ({ data }) => listed(data));
+const ranges = rangeIds(modular);
+const modularCards = modular
+  .filter((p) => p.data.priceFrom && !ranges.has(p.id) && p.data.bedrooms)
+  .sort((a, b) => (a.data.priceFrom ?? 0) - (b.data.priceFrom ?? 0))
+  .slice(0, 3)
+  .map((p) => ({
+    title: p.data.title,
+    rooms: roomsLine(p.id, p.data.specs),
+    description: p.data.tagline ?? p.data.description,
+    href: modularHref(p.id, p.data),
+    image: p.data.heroImage,
+    spotKey: `modular/${p.id}/main`,
+    imageAlt: p.data.heroImageAlt,
+    badge: 'Class 1a',
+    price: `From ${formatPrice(p.data.priceFrom!)}`,
+    meta: p.data.area,
+  }));
+const turnKey = (v?: string) => Number((v ?? '').replace(/[^0-9]/g, '')) || Infinity;
+const thowCards = (await getCollection('products-thow', ({ data }) => listed(data) && !data.comingSoon))
+  .filter((p) => p.data.specs?.['Turn Key from'])
+  .sort((a, b) => turnKey(a.data.specs?.['Turn Key from']) - turnKey(b.data.specs?.['Turn Key from']))
+  .slice(0, 3)
+  .map((p) => ({
+    title: p.data.title,
+    description: p.data.tagline ?? p.data.description,
+    href: `/tiny-houses-on-wheels/${p.id}/`,
+    image: p.data.heroImage,
+    spotKey: `thow/${p.id}/main`,
+    imageAlt: p.data.heroImageAlt,
+    badge: p.data.badge,
+    price: `Turn key from ${p.data.specs!['Turn Key from']!.replace(' incl. GST', '')}`,
+    meta: p.data.specs?.Length,
+  }));
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: loc.h1,
+    description: loc.description,
+    serviceType: 'Modular homes, granny flats and tiny houses on wheels',
+    url,
+    provider: { '@id': `${SITE_URL}/#business` },
+    areaServed: loc.areaServed,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: loc.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: loc.title, item: url },
+    ],
+  },
+];
+---
+
+<BaseLayout title={loc.title} description={loc.description} canonical={url} schema={schema}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Sunshine Tiny Houses · Noosaville, Queensland</p>
+      <h1>{loc.h1}</h1>
+      <p class="page-hero__sub">{loc.intro}</p>
+      <div class="loc-hero__btns">
+        <a href="/contact/" class="btn btn--accent">Get a free quote</a>
+        <a href="tel:0753158365" class="btn btn--ghost">(07) 5315 8365</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container loc-body">
+      {loc.sections.map((s) => (
+        <div class="loc-block">
+          <h2>{s.heading}</h2>
+          {s.body.map((p) => <p>{p}</p>)}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <h2>Modular homes and granny flats for {loc.area}</h2>
+      <p class="loc-note">Class 1a homes, prices incl. GST, ex factory. <a href="/modular-homes/">See all modular homes</a> or the <a href="/prices/">full price list</a>.</p>
+      <div class="loc-grid">
+        {modularCards.map((c) => <ProductCard {...c} />)}
+      </div>
+      <h2 class="loc-grid__next">Tiny houses on wheels</h2>
+      <p class="loc-note"><a href="/tiny-houses-on-wheels/">See all tiny houses on wheels</a></p>
+      <div class="loc-grid">
+        {thowCards.map((c) => <ProductCard {...c} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container loc-body">
+      <h2>Questions from {loc.area}</h2>
+      {loc.faqs.map((f) => (
+        <div class="loc-faq">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+      <h2 class="loc-read">Worth reading</h2>
+      <ul class="loc-links">
+        {loc.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container loc-cta">
+      <h2>Tell us about your block</h2>
+      <p>Send us your address and what you have in mind. We will tell you honestly what you can build, what it involves and what it costs.</p>
+      <div class="loc-hero__btns">
+        <a href="/contact/" class="btn btn--accent">Get a free quote</a>
+        <a href="/site-assessment/" class="btn btn--ghost">Free site assessment</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.page-hero { background: var(--color-banner); color: #fff; padding: 4.5rem 0 3.5rem; }
+.page-hero h1 { color: #fff; }
+.page-hero__sub { color: rgba(255,255,255,.75); margin-top: .75rem; font-size: 1.1rem; max-width: 720px; }
+.btn { display: inline-block; padding: .9rem 2rem; border-radius: 8px; font-weight: 700; font-size: 1rem; font-family: var(--font-heading); cursor: pointer; transition: background .2s, transform .15s; text-align: center; }
+.btn--accent { background: var(--color-accent); color: var(--color-surface-dark); }
+.btn--accent:hover { opacity: .9; transform: translateY(-2px); }
+.btn--ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.5); }
+.btn--ghost:hover { border-color: #fff; }
+.loc-hero__btns { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.75rem; }
+.loc-body { max-width: 820px; }
+.loc-block + .loc-block { margin-top: 2.5rem; }
+.loc-block p, .loc-faq p { margin-top: 0.75rem; }
+.loc-note { margin: 0.5rem 0 1.5rem; }
+.loc-note a, .loc-links a { color: var(--color-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.loc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+.loc-grid__next { margin-top: 3rem; }
+.loc-faq { margin-top: 1.75rem; }
+.loc-faq h3 { font-size: 1.1rem; }
+.loc-read { margin-top: 3rem; }
+.loc-links { margin-top: 0.75rem; padding-left: 1.2rem; display: grid; gap: 0.5rem; }
+.loc-cta { text-align: center; max-width: 720px; }
+.loc-cta p { margin-top: 0.75rem; }
+.loc-cta .loc-hero__btns { justify-content: center; }
+</style>

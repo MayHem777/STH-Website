@@ -42,7 +42,7 @@ const split = variant === 'split' && !!pic.src;
 <section class="hero hero--split">
   <div class="container hero__split">
     <div class="hero__content">
-      <h1 class="hero__title">{title}{kind && <span class="hero__kind">{kind}</span>}</h1>
+      <h1 class="hero__title">{title}{kind && ' '}{kind && <span class="hero__kind">{kind}</span>}</h1>
       {subtitle && <p class="hero__subtitle">{subtitle}</p>}
       <div class="hero__actions">
         <a href={ctaHref} class="btn btn--primary">{ctaText}</a>
@@ -52,7 +52,7 @@ const split = variant === 'split' && !!pic.src;
       </div>
     </div>
     <a class="hero__media" href={pic.src} data-lightbox="gallery">
-      <img src={pic.src} data-spot={pic.n} alt={imageAlt} width="1200" height="800" loading="eager" fetchpriority="high" />
+      <img src={pic.src} data-spot={pic.n} alt={imageAlt} width="1200" height="800" loading="eager" fetchpriority="high" sizes="(max-width: 900px) 100vw, 700px" />
     </a>
   </div>
 </section>

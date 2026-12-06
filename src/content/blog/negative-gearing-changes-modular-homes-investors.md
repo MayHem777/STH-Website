@@ -1,7 +1,7 @@
 ---
 title: "Negative Gearing Has Changed: Why Modular Homes Still Work for Investors"
 seoTitle: "Negative Gearing Changes 2026: Modular Homes for Investors"
-description: "Negative gearing now only applies to new builds. See how a Class 1a modular home on vacant land, or a granny flat on land you own, can still work for QLD investors."
+description: "Negative gearing now only applies to new builds. How a Class 1a modular home on vacant land, or a granny flat on land you own, still works for QLD investors."
 publishDate: 2026-11-23
 author: "Mitch Croft"
 draft: false
