@@ -74,7 +74,7 @@ const options = [
 ];
 
 const faqs = [
-  { q: 'Can I have a roof overhang over the front?', a: 'Yes, there are three ways to do it. Standard: the roof finishes flush with the front wall, so a 2.4 m module travels at legal road width. Option 2: we add a front overhang to the full-depth module, which then travels as a wide load (extra permits and cost). Option 3: we build the module 2.0 m deep and add a 400 mm overhang, so it still travels at 2.4 m; the hot room is a little shallower (about 1.76 m inside) but the benches still run wall to wall. The Social is 3.5 m wide, so it travels as an oversize load either way.' },
+  { q: 'Can I have a roof overhang over the front?', a: 'Yes, there are three ways to do it. Standard: the roof finishes flush with the front wall, so a 2.4 m module travels at legal road width. Option 2: we add a front overhang to the full-depth module, which then travels as a wide load. We can transport modules up to 4.5 m wide, but wider loads need permits and pilot vehicles, which adds to the delivery cost. Option 3: we build the module 2.0 m deep and add a 400 mm overhang, so it still travels at 2.4 m; the hot room is a little shallower (about 1.76 m inside) but the benches still run wall to wall. The Social is 3.5 m wide, so it travels as an oversize load either way (about 4.1 m with a front overhang).' },
   { q: 'Are these the only sizes you build?', a: 'No. The four models are examples to show what fits in one module and what it costs to start with. We can change the length, width, layout, benches, windows and finishes, or design one from scratch.' },
   { q: 'Will a crane reach my backyard?', a: 'Usually, yes. Mobile cranes can lift over a house from the street or driveway. We check overhead power lines, trees, street space and where the crane can set up from your photos, and tell you before you commit.' },
   { q: 'What base does it need?', a: 'Screw piles or a level concrete slab. We can arrange screw piles before delivery so the sauna goes straight from the truck onto its base.' },
@@ -152,7 +152,7 @@ const slug = (n: string) => n.toLowerCase().replace(/\s+/g, '-');
   <section class="section section--surface" id="range">
     <div class="container">
       <h2>Example models</h2>
-      <p class="lede">Three are 2.4 m wide, so they travel at legal road width. The Social is wider and travels as an oversize load.</p>
+      <p class="lede">Three are 2.4 m wide, so they travel at legal road width. The Social is wider and travels as an oversize load, which needs permits and pilot vehicles and adds to the delivery cost.</p>
       {models.map((m) => (
         <article class="model-row" id={slug(m.name)}>
           <div class="model-row__media">
