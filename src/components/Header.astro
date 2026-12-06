@@ -2,7 +2,13 @@
 const NAV = [
   { label: 'Modular Homes', href: '/modular-homes/' },
   { label: 'Tiny Houses on Wheels', href: '/tiny-houses-on-wheels/' },
-  { label: 'Backyard Studios', href: '/backyard-studios/' },
+  {
+    label: 'Backyard Studios',
+    children: [
+      { label: 'All Backyard Studios', href: '/backyard-studios/' },
+      { label: 'Modular Saunas', href: '/backyard-studios/saunas/' },
+    ],
+  },
   {
     label: 'Things to Know',
     children: [

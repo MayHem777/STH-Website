@@ -1,0 +1,343 @@
+---
+// Modular saunas range page. Content (models, prices, body copy) lives in
+// src/content/products-class10a/saunas.md so it can be edited in the CMS.
+// [slug].astro skips 'saunas' so this page owns /backyard-studios/saunas/.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import CTAButton from '../../components/CTAButton.astro';
+import { getEntry, render } from 'astro:content';
+import { formatPrice, EX_FACTORY_NOTE } from '../../lib/price';
+import { photo } from '../../lib/photos';
+
+const product = await getEntry('products-class10a', 'saunas');
+if (!product) throw new Error('saunas.md is missing');
+const { Content } = await render(product);
+const models = product.data.models ?? [];
+const QUOTE = '/contact/?interest=sauna';
+
+const steps = [
+  { t: 'Choose a starting point', d: 'Pick one of the example models above, or tell us what you have in mind. Every size and layout can be changed.' },
+  { t: 'Send us your site', d: 'A few photos and a short video of where the sauna will go, plus the access from the street. We check crane and truck access, the base and power.' },
+  { t: 'Design and approvals', d: 'We confirm the layout, heater, timbers and finishes, give you a fixed quote and look after the Class 10a and plumbing approvals.' },
+  { t: 'Built in our factory', d: 'Your sauna is framed, insulated, lined, benched and wired in our Noosaville factory, out of the weather.' },
+  { t: 'Delivered and craned in', d: 'It arrives complete and is lifted onto your screw piles or slab, usually in a single day: by a crane truck where it can reach, or a truck plus a separate mobile crane for harder sites.' },
+  { t: 'Connect and first heat', d: 'Your electrician (and plumber for showers and plunges) connects it, and we run the first heat with you.' },
+];
+
+const sizing = [
+  { item: 'Hot room ceiling', ours: '2.1 m from the finished floor', why: '2.1 m is ideal: low enough to heat quickly, with a good gap above the top bench. We can go up to 2.4 m, but we don’t recommend it because there is more air to heat.' },
+  { item: 'Top bench height', ours: 'About 1.0 m', why: 'Heat collects near the ceiling, so the top bench sits high, with about 1.1 m of headroom above it.' },
+  { item: 'Lower bench / step', ours: '400–450 mm below the top bench', why: 'Somewhere to rest your feet and a cooler seat, kept above the heater stones.' },
+  { item: 'Benches', ours: '5 cedar boards per tier, about 456 mm deep', why: 'Boards run lengthways with small gaps, and both tiers run wall to wall. We can add boards for a deeper lie-down bench.' },
+  { item: 'Seat width', ours: 'About 600 mm per person', why: 'How we count people on each plan.' },
+  { item: 'Lie-down length', ours: '1.9 m or more', why: 'Our 2.4 m wide modules give 2.16 m inside, so the benches are long enough to lie down on.' },
+  { item: 'Heater size', ours: 'About 1 kW per m³ of hot room', why: 'Plus about 1.2 m³ for every square metre of glass, which loses heat faster than an insulated wall.' },
+  { item: 'Glass', ours: 'Single-glazed safety glass, kept modest', why: 'Every pane is safety glass. Big windows let a lot of heat out, so we keep them to a sensible size.' },
+  { item: 'Door', ours: 'Cedar-framed safety glass, about 743 × 1990 mm', why: 'Opens outwards, with no lock, so it can always be pushed open from inside. Cedar handles, because metal gets too hot to touch.' },
+  { item: 'Ventilation', ours: 'Fresh air in near the heater, out on the far side', why: 'Keeps the air fresh and the heat even without cooling the benches.' },
+];
+
+const included = [
+  'Insulated walls and ceiling with a foil vapour barrier',
+  'Western red cedar or thermally modified timber lining',
+  'Two-tier benches and duckboards in the same timber',
+  'Sauna heater, stones and controller (or infrared panels)',
+  'Cedar-framed glass doors with cedar handles (clear glass to the hot room, etched privacy glass to change rooms)',
+  'Safety glass window',
+  'Low-heat-rated LED lighting and ventilation',
+  'Colorbond Monument Matt Trimdeck on the sides and back, cedar on the front',
+  'Colorbond roof and black window frames',
+  'Steel floor base with lifting points',
+];
+const notIncluded = [
+  'Screw piles or slab (we can arrange these)',
+  'Crane hire and transport (quoted for your site)',
+  'Power from your switchboard to the sauna, and plumbing connections',
+  'Council, building and plumbing approval fees',
+  'Decking, landscaping and anything outside the module',
+];
+
+const options = [
+  'Wood-fired heater',
+  'Infrared or hybrid heat',
+  'Extra windows (more glass means a bigger heater)',
+  'Outdoor or indoor shower',
+  'Cold plunge and plunge deck',
+  'All-Trimdeck exterior to save (front in Trimdeck too)',
+  'Other cladding on any or all four walls, for a different look or to match your house',
+  'Bench backrests (as pictured)',
+  'Wall lining boards vertical, horizontal or a mix of both',
+  'Deeper lie-down benches',
+  'Higher ceiling, up to 2.4 m (not recommended)',
+  'Front roof overhang (wide load), or a 2.0 m deep module with overhang that stays at legal width',
+  'Speakers and Wi-Fi heater control',
+];
+
+const faqs = [
+  { q: 'Can I have a roof overhang over the front?', a: 'Yes, there are three ways to do it (see Roof options above). Standard: the roof finishes flush with the front wall, so a 2.4 m module travels at legal road width. Option 2: we add a front overhang to the full-depth module, which then travels as a wide load. We can transport modules up to 4.5 m wide, but wider loads need permits and pilot vehicles, which adds to the delivery cost. Option 3: we build the module 2.0 m deep and add a 400 mm overhang, so it still travels at 2.4 m; the hot room is a little shallower (about 1.76 m inside) but the benches still run wall to wall. The Social is 3.5 m wide, so it travels as an oversize load either way (about 4.1 m with a front overhang).' },
+  { q: 'Are these the only sizes you build?', a: 'No. The four models are examples to show what fits in one module and what it costs to start with. We can change the length, width, layout, benches, windows and finishes, or design one from scratch.' },
+  { q: 'Will a crane reach my backyard?', a: 'Usually, yes. Mobile cranes can lift over a house from the street or driveway. We check overhead power lines, trees, street space and where the crane can set up from your photos, and tell you before you commit.' },
+  { q: 'What base does it need?', a: 'Screw piles or a level concrete slab. We can arrange screw piles before delivery so the sauna goes straight from the truck onto its base.' },
+  { q: 'What power does it need?', a: 'An electric sauna heater needs its own circuit from your switchboard, sized to the heater. Larger heaters (above about 9 kW) often need three-phase power. We check your switchboard as part of the site check, or you can choose a wood-fired heater.' },
+  { q: 'Do I need council approval?', a: 'A sauna is a Class 10a outbuilding. Most models need a building approval, and showers or drained plunges need plumbing approval. We look after this for you.' },
+  { q: 'Can it be moved later?', a: 'Yes. Each sauna sits on a steel floor base with lifting points, so it can be lifted out and moved if you move house.' },
+  { q: 'Why build in a factory?', a: 'Building indoors keeps the timber dry and the work consistent, and it means your backyard only has a day or so of disruption instead of weeks of construction.' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const productSchemas = models.map((m) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: `${m.name} modular sauna`,
+  description: m.blurb,
+  brand: { '@type': 'Brand', name: 'Sunshine Tiny Houses' },
+  offers: {
+    '@type': 'Offer',
+    url: `https://www.sunshinetinyhouses.com.au/backyard-studios/saunas/#${m.name.toLowerCase().replace(/\s+/g, '-')}`,
+    ...(m.priceFrom && { price: m.priceFrom, priceCurrency: 'AUD' }),
+    seller: { '@type': 'Organization', name: 'Sunshine Tiny Houses' },
+  },
+}));
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.sunshinetinyhouses.com.au/' },
+    { '@type': 'ListItem', position: 2, name: 'Backyard Studios', item: 'https://www.sunshinetinyhouses.com.au/backyard-studios/' },
+    { '@type': 'ListItem', position: 3, name: 'Modular Saunas', item: 'https://www.sunshinetinyhouses.com.au/backyard-studios/saunas/' },
+  ],
+};
+const interior = photo('/images/saunas/interior.webp', 'studio/saunas/interior');
+const crane = photo('/images/saunas/crane-lift.webp', 'studio/saunas/crane-lift');
+const slug = (n: string) => n.toLowerCase().replace(/\s+/g, '-');
+---
+
+<BaseLayout
+  title="Modular Saunas, Craned Into Your Backyard | Sunshine Tiny Houses"
+  description={product.data.description}
+  ogImage={product.data.ogImage ?? photo(product.data.heroImage, 'studio/saunas/main').src}
+  schema={[faqSchema, breadcrumbSchema, ...productSchemas]}
+>
+  <Hero
+    title="Modular Saunas"
+    subtitle={product.data.tagline}
+    image={product.data.heroImage}
+    spotKey="studio/saunas/main"
+    imageAlt={product.data.heroImageAlt ?? 'Modular sauna'}
+    ctaText="Get a sauna quote"
+    ctaHref={QUOTE}
+    secondaryCtaText="See the range"
+    secondaryCtaHref="#range"
+  />
+
+  <section class="section">
+    <div class="container sauna-intro">
+      <div>
+        <h2>A finished sauna, not a building site</h2>
+        <p>We build your sauna in our Noosaville factory: framed, insulated, lined in cedar or thermally modified timber, benched, wired and fitted with its heater. Then it's trucked to your place and craned onto its base, usually in a single day. Add a change room, a shower and a cold plunge, and the whole hot and cold routine arrives as one building.</p>
+        <p>We're a QBCC-licensed builder (#15205110) and we use the same factory, team and steel floor base as our modular homes.</p>
+      </div>
+      <aside class="custom-note">
+        <h3>These are examples</h3>
+        <p>The four models below show what fits in a single module and are a good place to start. <strong>Custom sizes and layouts are available</strong>: change the length, benches, windows, timbers or heater, or start from a blank page.</p>
+        <CTAButton href={QUOTE} variant="light">Talk to us about yours</CTAButton>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--surface" id="range">
+    <div class="container">
+      <h2>Example models</h2>
+      <p class="lede">Three are 2.4 m wide, so they travel at legal road width. The Social is wider and travels as an oversize load, which needs permits and pilot vehicles and adds to the delivery cost.</p>
+      {models.map((m) => (
+        <article class="model-row" id={slug(m.name)}>
+          <div class="model-row__media">
+            {m.image && (() => { const pic = photo(m.image, `studio/saunas/model-${slug(m.name)}`); return <img src={pic.src} data-spot={pic.n} alt={m.imageAlt ?? `${m.name} modular sauna`} width="1600" height="900" loading="lazy" />; })()}
+            {m.image2 && (
+              <figure class="model-row__alt">
+                <img src={m.image2} alt={m.image2Alt ?? `${m.name} modular sauna, alternative`} width="1600" height="900" loading="lazy" />
+                {m.image2Caption && <figcaption>{m.image2Caption}</figcaption>}
+              </figure>
+            )}
+          </div>
+          <div class="model-row__body">
+            <h3>{m.name}</h3>
+            <p class="model-row__facts">
+              {m.priceFrom ? <strong>From {formatPrice(m.priceFrom)} incl. GST</strong> : <strong>Price on request</strong>}
+              {m.size && <span>{m.size}</span>}
+              {m.area && <span>{m.area}</span>}
+            </p>
+            <p>{m.blurb}</p>
+            <p><CTAButton href={`${QUOTE}&model=${encodeURIComponent(m.name)}`}>Ask about the {m.name}</CTAButton></p>
+          </div>
+          {m.floorPlan && (
+            <a class="model-row__plan" href={m.floorPlan}>
+              <img src={m.floorPlan} alt={`${m.name} modular sauna example floor plan${m.size ? `, ${m.size}` : ''}`} width="1600" height="1000" loading="lazy" />
+            </a>
+          )}
+        </article>
+      ))}
+      <p class="small-print">Floor plans are example layouts only. {models.some((m) => m.priceFrom) && EX_FACTORY_NOTE}</p>
+    </div>
+  </section>
+
+  <section class="section" id="roof-options">
+    <div class="container">
+      <h2>Roof options</h2>
+      <p class="lede">Shown on the Classic. The same options suit the Nook and the Thermal Suite.</p>
+      <div class="roof-opts">
+        <figure>
+          <img src="/images/saunas/classic.webp" alt="Classic modular sauna with the roof flush at the front" width="1600" height="900" loading="lazy" />
+          <figcaption><strong>Standard: flush roof.</strong> The 2.4 m module travels at legal road width.</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/saunas/classic-overhang.webp" alt="Classic modular sauna with a 600 mm front roof overhang and downlights" width="1600" height="900" loading="lazy" />
+          <figcaption><strong>Front overhang.</strong> A 600 mm overhang fitted in the factory. About 3.0 m wide, so it travels as a wide load, which adds permits and pilot vehicles to delivery.</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/saunas/classic-2.0m.webp" alt="Classic modular sauna built 2.0 m deep with a 400 mm front roof overhang" width="1600" height="900" loading="lazy" />
+          <figcaption><strong>2.0 m deep with overhang.</strong> A 2.0 m module plus a 400 mm overhang, 2.4 m overall, so it still travels at legal width. The hot room is about 1.76 m deep inside, and the benches still run wall to wall.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>How it works</h2>
+      <ol class="steps">
+        {steps.map((s) => (
+          <li><h3>{s.t}</h3><p>{s.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="sizing-head">
+        <div>
+          <h2>How we size a sauna</h2>
+          <p class="lede">A good sauna is about proportions, not just floor area. These are the rules we design to, drawn from traditional Finnish practice and heater makers' guidance.</p>
+        </div>
+        <img class="side-img" src={interior.src} data-spot={interior.n} alt="Inside a cedar-lined hot room: two-tier benches with LED strip lighting under each tier, a glass door and an electric heater with stones" width="1200" height="675" loading="lazy" />
+      </div>
+      <div class="table-wrap">
+        <table class="sizing">
+          <thead><tr><th>What</th><th>Our standard</th><th>Why</th></tr></thead>
+          <tbody>
+            {sizing.map((r) => <tr><td>{r.item}</td><td>{r.ours}</td><td>{r.why}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <h2>Delivered and craned in</h2>
+        <img class="side-img" src={crane.src} data-spot={crane.n} alt="A finished modular sauna lifted by a crane with a spreader bar over a fence into a Queensland backyard, guided by two installers in hi-vis" width="1200" height="675" loading="lazy" />
+        <p>Your sauna leaves the factory finished. On delivery day it comes on a crane truck, or on a truck with a separate mobile crane when the lift is longer or heavier, depending on your site. The crane lifts it over the house or fence and sets it onto its base. Most installs take a day.</p>
+        <h3>What we need from your site</h3>
+        <ul class="ticks">
+          <li>Room in the street or driveway for the truck and crane to set up</li>
+          <li>A clear lift path, away from overhead power lines and large trees</li>
+          <li>A level base: screw piles or a slab, ready before delivery</li>
+          <li>Power to the sauna location (and water and drainage for showers and plunges)</li>
+        </ul>
+        <p>Send us a few photos and a short video and we'll tell you how your sauna gets in.</p>
+      </div>
+      <div>
+        <h2>What's included</h2>
+        <ul class="ticks">{included.map((i) => <li>{i}</li>)}</ul>
+        <h3>Not included (site specific)</h3>
+        <ul class="crosses">{notIncluded.map((i) => <li>{i}</li>)}</ul>
+        <h3>Popular options</h3>
+        <p class="options">{options.join(' · ')}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container prose"><Content /></div>
+  </section>
+
+  <section class="section">
+    <div class="container faq">
+      <h2>Questions</h2>
+      {faqs.map((f) => (
+        <details><summary>{f.q}</summary><p>{f.a}</p></details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container final-cta">
+      <h2>Start with a model, or start from scratch</h2>
+      <p>Tell us how many people, where it's going and what you'd like in it. We'll come back with a layout and a quote.</p>
+      <CTAButton href={QUOTE} size="lg">Get a sauna quote</CTAButton>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.sauna-intro { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: start; line-height: 1.75; }
+.sauna-intro p { margin-bottom: 1rem; }
+.custom-note { background: var(--color-primary); color: #fff; border-radius: var(--radius-card); padding: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+.custom-note h3 { color: #fff; font-size: var(--font-size-xl); }
+.custom-note p { color: #fff; margin: 0; }
+h2 { margin-bottom: 1rem; }
+.lede { color: var(--color-text-muted); margin-bottom: 1.5rem; max-width: 60ch; }
+.model-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem 2.5rem; padding-block: 2rem; border-top: 1px solid var(--color-border); scroll-margin-top: 6rem; align-items: start; }
+.model-row__body { display: flex; flex-direction: column; gap: 0.75rem; line-height: 1.65; }
+.model-row__body h3 { font-size: var(--font-size-2xl); }
+.model-row__facts { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; align-items: baseline; }
+.model-row__facts strong { font-size: var(--font-size-xl); }
+.model-row__facts span { color: var(--color-text-muted); }
+.model-row__media img { width: 100%; height: auto; border-radius: var(--radius-card); display: block; }
+.roof-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+.roof-opts figure { margin: 0; }
+.roof-opts img { width: 100%; height: auto; border-radius: var(--radius-card); display: block; }
+.roof-opts figcaption { font-size: .9rem; margin-top: .5rem; }
+.model-row__alt { margin: .75rem 0 0; }
+.model-row__alt img { width: 100%; height: auto; border-radius: var(--radius-card); display: block; }
+.model-row__alt figcaption { font-size: .85rem; color: var(--color-text-muted, #555); margin-top: .35rem; }
+.model-row__plan { grid-column: 1 / -1; max-width: 860px; display: block; border: 1px solid var(--color-border); border-radius: var(--radius-card); overflow: hidden; background: #fff; }
+.model-row__plan img { width: 100%; height: auto; display: block; }
+.small-print { font-size: var(--font-size-sm); color: var(--color-text-muted); margin-top: 1rem; }
+.steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding: 0; }
+.steps li { counter-increment: step; background: var(--color-surface); border-radius: var(--radius-card); padding: 1.5rem; line-height: 1.6; }
+.steps li::before { content: counter(step); display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--color-primary); color: #fff; font-weight: 700; margin-bottom: 0.75rem; }
+.steps h3 { font-size: var(--font-size-lg); margin-bottom: 0.5rem; }
+.sizing-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; margin-bottom: 1.5rem; }
+.side-img { width: 100%; height: auto; border-radius: var(--radius-card); display: block; margin-block: 0.5rem 1.25rem; }
+.table-wrap { overflow-x: auto; }
+.sizing { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius-card); overflow: hidden; }
+.sizing th, .sizing td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--color-border); vertical-align: top; line-height: 1.5; }
+.sizing th { font-size: var(--font-size-sm); text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); }
+.sizing td:first-child { font-weight: 600; white-space: nowrap; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; line-height: 1.7; }
+.two-col h3 { margin: 1.5rem 0 0.5rem; }
+.ticks, .crosses { padding-left: 1.25rem; }
+.ticks li, .crosses li { margin-bottom: 0.35rem; }
+.crosses { color: var(--color-text-muted); }
+.options { color: var(--color-text-muted); }
+.prose { line-height: 1.75; max-width: 75ch; }
+.prose :global(h2) { margin-block: 1.5rem 1rem; }
+.prose :global(p) { margin-bottom: 1rem; }
+.faq { max-width: 75ch; }
+.faq details { border-bottom: 1px solid var(--color-border); padding: 1rem 0; }
+.faq summary { font-weight: 600; cursor: pointer; }
+.faq details p { margin-top: 0.75rem; line-height: 1.7; }
+.final-cta { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.final-cta p { max-width: 55ch; color: var(--color-text-muted); }
+@media (max-width: 900px) {
+  .sauna-intro, .two-col, .model-row, .sizing-head { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+}
+</style>

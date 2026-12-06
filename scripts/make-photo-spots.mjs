@@ -49,7 +49,10 @@ for (const p of items('products-modular')) {
 }
 for (const p of items('products-class10a')) {
   add(`studio/${p.id}/main`, `/backyard-studios/${p.id}/`, `${p.title}: main photo (also its card on the studios and home pages)`, `Best photo of a ${p.title.toLowerCase().replace(/s$/, '')} we built`, 'landscape', p.hero);
+  p.models.forEach((m) => add(`studio/${p.id}/model-${m.name.toLowerCase().replace(/\s+/g, '-')}`, `/backyard-studios/${p.id}/`, `${p.title}: ${m.name} model photo`, `${m.name} exterior`, 'landscape', m.image));
 }
+add('studio/saunas/interior', '/backyard-studios/saunas/', 'Modular Saunas: "How we size a sauna", beside the heading', 'Inside a hot room: benches, heater and lighting', 'landscape', '/images/saunas/interior.webp');
+add('studio/saunas/crane-lift', '/backyard-studios/saunas/', 'Modular Saunas: "Delivered and craned in"', 'A sauna being craned into a backyard', 'landscape', '/images/saunas/crane-lift.webp');
 add('about/team', '/about/', 'About page, beside "Who we are"', 'Mitch and Nat or the team at work (current staff only)', 'square', '/images/about-workshop.webp');
 // Ad landing pages (ported from the live gists 2026-10-17; photos copied into /images/lp/)
 add('lp/google/badge-bg', '/google-ads-offer/', 'Google ads page: background behind the top section', 'Tall or wide exterior shot with space for text', 'wide', '/images/lp/lp-hero-google.webp');
