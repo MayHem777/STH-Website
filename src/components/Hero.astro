@@ -21,7 +21,7 @@ export interface Props {
 const {
   title,
   subtitle,
-  ctaText = 'Contact Now',
+  ctaText = 'Get a free quote',
   ctaHref = '/contact/',
   secondaryCtaText,
   secondaryCtaHref,
@@ -91,8 +91,8 @@ const split = variant === 'split' && !!pic.src;
 .hero:not(.hero--has-image):not(.hero--split) .hero__content { padding-block: 4rem 3.5rem; }
 .hero:not(.hero--has-image):not(.hero--split) .hero__title { color: #fff; }
 .hero:not(.hero--has-image):not(.hero--split) .hero__subtitle { color: rgba(255, 255, 255, 0.96); opacity: 1; }
-.hero:not(.hero--has-image):not(.hero--split) .btn--primary { background-color: #fff; border-color: #fff; color: var(--color-primary); }
-.hero:not(.hero--has-image):not(.hero--split) .btn--primary:hover { background-color: #f5ecd8; border-color: #f5ecd8; }
+.hero:not(.hero--has-image):not(.hero--split) .btn--primary { background-color: var(--color-accent); border-color: var(--color-accent); color: var(--color-surface-dark); }
+.hero:not(.hero--has-image):not(.hero--split) .btn--primary:hover { background-color: #d6bb85; border-color: #d6bb85; }
 .hero:not(.hero--has-image):not(.hero--split) .btn--ghost { color: #fff; border-color: #fff; }
 
 .hero--has-image {
@@ -166,10 +166,8 @@ const split = variant === 'split' && !!pic.src;
   display: inline-block;
   padding: 0.875rem 2rem;
   border-radius: var(--radius-btn);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   text-align: center;
   transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
   border: 2px solid transparent;
@@ -195,8 +193,8 @@ const split = variant === 'split' && !!pic.src;
 .hero--split { min-height: 0; padding-block: 2.5rem 3rem; background-color: var(--color-banner); color: #fff; }
 .hero--split .hero__title { color: #fff; }
 .hero--split .hero__kind { color: #f5ecd8; }
-.hero--split .btn--primary { background-color: #fff; border-color: #fff; color: var(--color-primary); }
-.hero--split .btn--primary:hover { background-color: #f5ecd8; border-color: #f5ecd8; }
+.hero--split .btn--primary { background-color: var(--color-accent); border-color: var(--color-accent); color: var(--color-surface-dark); }
+.hero--split .btn--primary:hover { background-color: #d6bb85; border-color: #d6bb85; }
 .hero--split .btn--outline { color: #fff; border-color: #fff; }
 .hero--split .btn--outline:hover { background-color: rgba(255, 255, 255, 0.15); color: #fff; }
 .hero__split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 3rem; align-items: center; }

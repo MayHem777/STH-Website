@@ -14,25 +14,23 @@ To load the photos: `node scripts/import-photos.mjs "<folder>"`, then build and 
 | 003 | [1770: main photo (also its card on the tiny houses page and home page)](/tiny-houses-on-wheels/1770/) | Best exterior of a 1770 we built | Landscape | `/images/models/1770-main.webp` |
 | 004 | [1770: photo gallery 1](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/01.webp` |
 | 005 | [1770: photo gallery 2](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/02.webp` |
-| 006 | [1770: photo gallery 3](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/03.webp` |
-| 007 | [1770: photo gallery 4](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/04.webp` |
-| 008 | [1770: photo gallery 5](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/05.webp` |
-| 009 | [1770: photo gallery 6](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/06.webp` |
-| 010 | [1770: photo gallery 7](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/07.webp` |
-| 011 | [1770: photo gallery 8](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/08.webp` |
-| 012 | [1770: photo gallery 9](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/09.webp` |
-| 013 | [1770: photo gallery 10](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/10.webp` |
-| 014 | [1770: photo gallery 11](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/11.webp` |
-| 015 | [1770: photo gallery 12](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/12.webp` |
-| 016 | [1770: photo gallery 13](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/13.webp` |
-| 017 | [1770: photo gallery 14](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/14.webp` |
-| 018 | [1770: photo gallery 15](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/15.webp` |
-| 019 | [1770: photo gallery 16](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/16.webp` |
-| 020 | [1770: photo gallery 17](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/17.webp` |
-| 021 | [1770: photo gallery 18](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/18.webp` |
-| 022 | [1770: photo gallery 19](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/19.webp` |
-| 023 | [1770: photo gallery 20](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/20.webp` |
-| 024 | [1770: photo gallery 21](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/21.webp` |
+| 006 | [1770: photo gallery 3](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/04.webp` |
+| 007 | [1770: photo gallery 4](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/05.webp` |
+| 008 | [1770: photo gallery 5](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/06.webp` |
+| 009 | [1770: photo gallery 6](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/07.webp` |
+| 010 | [1770: photo gallery 7](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/08.webp` |
+| 011 | [1770: photo gallery 8](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/09.webp` |
+| 012 | [1770: photo gallery 9](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/10.webp` |
+| 013 | [1770: photo gallery 10](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/12.webp` |
+| 014 | [1770: photo gallery 11](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/13.webp` |
+| 015 | [1770: photo gallery 12](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/14.webp` |
+| 016 | [1770: photo gallery 13](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/15.webp` |
+| 017 | [1770: photo gallery 14](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/16.webp` |
+| 018 | [1770: photo gallery 15](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/17.webp` |
+| 019 | [1770: photo gallery 16](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/18.webp` |
+| 020 | [1770: photo gallery 17](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/19.webp` |
+| 021 | [1770: photo gallery 18](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/20.webp` |
+| 022 | [1770: photo gallery 19](/tiny-houses-on-wheels/1770/) | 1770, inside or out (today's photo is from the old website) | Landscape | `/images/old/1770/21.webp` |
 | 028 | [Little Cove: main photo (also its card on the tiny houses page and home page)](/tiny-houses-on-wheels/little-cove/) | Best exterior of a Little Cove we built | Landscape | `/images/dsc04846.jpeg` |
 | 029 | [Little Cove: photo gallery 1](/tiny-houses-on-wheels/little-cove/) | Little Cove, inside or out (today's photo is from the old website) | Landscape | `/images/old/little-cove/01.webp` |
 | 030 | [Little Cove: photo gallery 2](/tiny-houses-on-wheels/little-cove/) | Little Cove, inside or out (today's photo is from the old website) | Landscape | `/images/old/little-cove/02.webp` |
@@ -164,7 +162,7 @@ To load the photos: `node scripts/import-photos.mjs "<folder>"`, then build and 
 | 175 | [Lennox: photo gallery 27](/tiny-houses-on-wheels/lennox/) | Lennox, inside or out (today's photo is from the old website) | Landscape | `/images/old/lennox/27.webp` |
 | 176 | [Lennox: photo gallery 28](/tiny-houses-on-wheels/lennox/) | Lennox, inside or out (today's photo is from the old website) | Landscape | `/images/old/lennox/28.webp` |
 | 177 | [Lennox: photo gallery 29](/tiny-houses-on-wheels/lennox/) | Lennox, inside or out (today's photo is from the old website) | Landscape | `/images/old/lennox/29.webp` |
-| 178 | [Custom Design & Build: main photo (also its card on the tiny houses page and home page)](/tiny-houses-on-wheels/custom-design-build/) | Best exterior of a Custom Design & Build we built | Landscape | `/images/workshop-recent-1.jpeg` |
+| 178 | [Custom Design & Build: main photo (also its card on the tiny houses page and home page)](/tiny-houses-on-wheels/custom-design-build/) | Best exterior of a Custom Design & Build we built | Landscape | `/images/gallery/tiny-house-black-timber-cladding-165.webp` |
 | 179 | [Custom Design & Build: photo gallery 1](/tiny-houses-on-wheels/custom-design-build/) | Custom Design & Build, inside or out (today's photo is from the old website) | Landscape | `/images/old/custom-design-build/01.webp` |
 | 181 | [Cabin: main photo (also its card on the modular pages and home page)](/modular-homes/cabin/) | Best exterior of a Cabin (real build if we have one) | Landscape | `/images/models/dahlia-ext.webp` |
 | 182 | [Banksia: photo gallery 3](/modular-homes/cabin/banksia/) | Banksia, inside or out | Landscape | `/images/old/banksia/03.webp` |
@@ -394,3 +392,12 @@ To load the photos: `node scripts/import-photos.mjs "<folder>"`, then build and 
 | 426 | [Delivery page, "Tiny house delivery" photo 4](/delivery/) | Tiny house set up on site, jack legs down | Landscape | none (hidden until filled) |
 | 427 | [Delivery page, "Tiny house delivery" photo 5](/delivery/) | Tiny house craned onto a tricky site | Landscape | none (hidden until filled) |
 | 428 | [Delivery page, "Tiny house delivery" photo 6](/delivery/) | Handover: finished tiny house on site | Landscape | none (hidden until filled) |
+| 429 | [Home, top: full-width photo behind the headline (text sits on the left)](/) | Wide exterior of a finished modular home with open space or sky on the left | Wide, landscape | `/images/gallery/modular-home-steel-posts-hillside-051.webp` |
+| 430 | [Blog: "The Benefits of Tiny Homes for Remote and Rural Living" top photo](/blog/benefits-of-tiny-homes-for-remote-rural-living/) | Photo that fits the article | Wide, landscape | `/images/gallery/tiny-house-green-orchard-197.webp` |
+| 431 | [Blog: "Negative Gearing Has Changed: Why Modular Homes Still Work for Investors" top photo](/blog/negative-gearing-changes-modular-homes-investors/) | Photo that fits the article | Wide, landscape | `/images/models/rio-ext.webp` |
+| 432 | [Blog: "The Financial Benefits of Downsizing to a Tiny House" top photo](/blog/the-financial-benefits-of-downsizing-to-a-tiny-house/) | Photo that fits the article | Wide, landscape | `/images/gallery/tiny-house-kitchen-living-166.webp` |
+| 433 | [Blog: "Tiny Living: Maximizing Small Spaces" top photo](/blog/tiny-living-maximizing-small-spaces/) | Photo that fits the article | Wide, landscape | `/images/gallery/tiny-house-loft-ladder-living-126.webp` |
+| 434 | [Blog: "Tiny Houses vs Traditional Homes: A Comparative Analysis" top photo](/blog/tiny-vs-traditional-homes-a-comparative-analysis/) | Photo that fits the article | Wide, landscape | `/images/gallery/tiny-house-black-cladding-coastal-181.webp` |
+| 435 | [Modular homes page, top: photo beside the heading](/modular-homes/) | Best exterior of a finished modular home or granny flat on site | Landscape | `/images/gallery/backyard-granny-flat-sloping-block-039.webp` |
+| 436 | [Tiny houses page, top: photo beside the heading](/tiny-houses-on-wheels/) | Best exterior of a finished tiny house on wheels | Landscape | `/images/boiling-pot-01.jpg` |
+| 437 | [Backyard studios page, top: photo beside the heading](/backyard-studios/) | Best photo of a finished backyard studio or office | Landscape | `/images/banksia-office.jpg` |

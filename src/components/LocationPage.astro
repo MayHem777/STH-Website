@@ -161,6 +161,7 @@ const schema = [
 .loc-note { margin: 0.5rem 0 1.5rem; }
 .loc-note a, .loc-links a { color: var(--color-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .loc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+@media (max-width: 600px) { .loc-grid { grid-template-columns: 1fr 1fr; gap: .75rem; } }
 .loc-grid__next { margin-top: 3rem; }
 .loc-faq { margin-top: 1.75rem; }
 .loc-faq h3 { font-size: 1.1rem; }

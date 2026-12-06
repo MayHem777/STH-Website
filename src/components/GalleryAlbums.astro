@@ -1,0 +1,66 @@
+---
+// Gallery albums: one card per build (cover photo, title, caption, photo count). Tapping a card opens
+// every photo of that build in the photo viewer (Lightbox.astro); the other photos are plain links
+// marked data-lb-include, so the page only downloads the covers. Without JS the cover opens on its own.
+import type { Album } from '../data/gallery-albums';
+export interface Props {
+  title: string;
+  albums: Album[];
+  photos: Map<string, { src: string; width: number; height: number; alt: string }>;
+  id: string;
+  priority?: boolean;
+}
+const { title, albums, photos, id, priority = false } = Astro.props;
+const shown = albums.map((a) => ({ ...a, items: a.photos.map((f) => photos.get(f)).filter((p): p is NonNullable<typeof p> => !!p) })).filter((a) => a.items.length);
+---
+{shown.length > 0 && (
+<section class="section albums" id={id}>
+  <div class="container">
+    <h2>{title}</h2>
+    <ul class="albums__grid" role="list">
+      {shown.map((a, k) => {
+        const group = `${id}-${k + 1}`;
+        const [cover, ...rest] = a.items;
+        return (
+          <li class="album">
+            <a class="album__link" href={cover.src} data-lightbox={group} data-caption={`${a.title}: ${cover.alt}`}>
+              <span class="album__ph">
+                <img src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} loading={priority && k < 3 ? 'eager' : 'lazy'} fetchpriority={priority && k === 0 ? 'high' : undefined} sizes="(max-width: 600px) 50vw, (max-width: 1024px) 50vw, 360px" />
+                {a.items.length > 1 && <span class="album__count">{a.items.length} photos</span>}
+              </span>
+              <span class="album__body">
+                <span class="album__title">{a.title}</span>
+                <span class="album__cap">{a.caption}</span>
+              </span>
+            </a>
+            {rest.map((p) => <a href={p.src} data-lightbox={group} data-lb-include data-caption={`${a.title}: ${p.alt}`} hidden></a>)}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+)}
+<style>
+.albums h2 { margin-bottom: 1.5rem; }
+.albums + .albums { padding-top: 0; }
+.albums__grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.album__link { display: flex; flex-direction: column; height: 100%; background: #fff; border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; color: inherit; transition: box-shadow var(--transition-base), transform var(--transition-base); }
+.album__link:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-3px); }
+.album__ph { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-surface); }
+.album__ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.album__link:hover .album__ph img { transform: scale(1.04); }
+.album__count { position: absolute; right: .75rem; bottom: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-size: var(--font-size-xs); font-weight: 700; padding: .3rem .65rem; border-radius: 99px; }
+.album__body { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.15rem 1.2rem; }
+.album__title { font-family: var(--font-heading); font-weight: 700; font-size: var(--font-size-lg); color: var(--color-text); line-height: 1.3; }
+.album__cap { font-size: var(--font-size-sm); color: var(--color-text-muted); line-height: 1.5; }
+@media (max-width: 1024px) { .albums__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .albums__grid { gap: .75rem; }
+  .album__body { padding: .65rem .75rem .8rem; }
+  .album__title { font-size: .95rem; }
+  .album__cap { display: none; }
+  .album__count { right: .45rem; bottom: .45rem; font-size: .65rem; padding: .2rem .5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .album__link, .album__ph img { transition: none; } .album__link:hover, .album__link:hover .album__ph img { transform: none; } }
+</style>

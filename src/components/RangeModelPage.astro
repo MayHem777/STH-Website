@@ -46,7 +46,7 @@ const breadcrumbSchema = {
     image={product.data.heroImage}
     spotKey={`modular/${product.id}/main`}
     imageAlt={product.data.heroImageAlt ?? product.data.title}
-    ctaText="Contact Now"
+    ctaText="Get a free quote"
     ctaHref="/contact/"
     secondaryCtaText={`View All ${R.plural}`}
     secondaryCtaHref={`/modular-homes/${product.data.range}/`}
@@ -79,7 +79,7 @@ const breadcrumbSchema = {
         <div class="cta-card">
           <h2>Interested in the {product.data.title}?</h2>
           <p>Get a free, no-obligation quote from our team.</p>
-          <CTAButton href="/contact/" variant="light" class="cta-card__btn">Contact Now</CTAButton>
+          <CTAButton href="/contact/" variant="accent" class="cta-card__btn">Get a free quote</CTAButton>
         </div>
       </aside>
     </div>

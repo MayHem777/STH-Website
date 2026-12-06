@@ -24,14 +24,45 @@ const inclusions: { item: string; standard: string; upgrades?: string; link?: { 
   { item: 'Tapware', standard: 'ABI Interiors, as per layout, in chrome or matte black.', upgrades: 'Other ABI Interiors tapware.' },
   { item: 'Flooring', standard: '4.5 mm vinyl plank (Australian Select Timbers).', upgrades: 'Carpet to bedrooms, hybrid planks, engineered timber or hardwood flooring.' },
 ].filter((row) => !(noKitchen && row.item === 'Kitchen appliances'));
+
+// Highlights shown as a grid above the full list (visual review 2026-12-06); same facts as the table.
+const ICONS: Record<string, string> = {
+  frame: 'M4 20V9l8-5 8 5v11M8 20v-7h8v7M4 13h16',
+  roof: 'M2 12l10-7 10 7M5 10v10h14V10',
+  insulation: 'M4 6h16M4 10h16M4 14h16M4 18h16',
+  air: 'M3 8h12a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8',
+  water: 'M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z',
+  kitchen: 'M4 4h16v16H4zM4 10h16M10 10v10',
+  bath: 'M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0',
+  window: 'M5 3h14v18H5zM12 3v18M5 12h14',
+};
+const highlights = [
+  { icon: 'frame', title: 'Engineered frame', text: '90 mm steel stud or engineered timber frames on a structural floor.' },
+  { icon: 'roof', title: 'Colorbond roof', text: 'Trimdek skillion roof with Colorbond gutters and flashings.' },
+  { icon: 'insulation', title: 'Insulated throughout', text: 'R2.5 walls, R3.0 ceilings and an Anticon blanket under the roof.' },
+  { icon: 'air', title: 'Air conditioning and fans', text: '5 kW split system in the lounge, 2.5 kW in bedrooms, plus ceiling fans.' },
+  { icon: 'water', title: 'Heat pump hot water', text: 'Enviroflo 180 L A Series heat pump.' },
+  { icon: 'kitchen', title: 'Soft-close cabinetry', text: 'Polytec or Laminex, Blum soft-close hinges and drawers.' },
+  { icon: 'bath', title: 'Waterproofed bathroom', text: 'Certified to AS 3740, Roca rimless toilet and a frameless shower screen.' },
+  { icon: 'window', title: 'Bradnams windows', text: 'Aluminium windows and doors, N3 wind rated, with flyscreens.' },
+].filter((h) => !(noKitchen && (h.icon === 'kitchen' || h.icon === 'air'))); // utility rooms: no kitchen or bedrooms
 ---
 
 <section class="section section--surface inclusions" id="inclusions">
   <div class="container">
     <h2>What's included</h2>
     <p class="inclusions__intro">Standard to all of our modular houses. The right-hand column shows what can be upgraded.</p>
+    <ul class="inclusions__grid" role="list">
+      {highlights.map((h) => (
+        <li>
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={ICONS[h.icon]} /></svg>
+          <h3>{h.title}</h3>
+          <p>{h.text}</p>
+        </li>
+      ))}
+    </ul>
     <details class="inclusions__details">
-      <summary>Show the full inclusions list ({inclusions.length} items)</summary>
+      <summary>Show the full inclusions list and upgrades ({inclusions.length} items)</summary>
       <div class="inclusions__table-wrap">
         <table class="inclusions__table">
           <thead>
@@ -56,6 +87,13 @@ const inclusions: { item: string; standard: string; upgrades?: string; link?: { 
 <style>
 .inclusions h2 { margin-bottom: 0.5rem; }
 .inclusions__intro { color: var(--color-text-muted); margin-bottom: 1.25rem; }
+.inclusions__grid { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.inclusions__grid li { background: var(--color-bg); border-radius: var(--radius-card-sm); padding: 1.15rem 1.1rem; display: flex; flex-direction: column; gap: .35rem; }
+.inclusions__grid svg { color: var(--color-primary); background: var(--color-primary-icon-bg); border-radius: var(--radius-icon); padding: .45rem; width: 2.6rem; height: 2.6rem; margin-bottom: .35rem; }
+.inclusions__grid h3 { font-size: var(--font-size-base); }
+.inclusions__grid p { font-size: var(--font-size-sm); color: var(--color-text-muted); line-height: 1.5; }
+@media (max-width: 900px) { .inclusions__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .inclusions__grid { gap: .6rem; } .inclusions__grid li { padding: .9rem .8rem; } }
 .inclusions__details { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-card); }
 .inclusions__details summary { cursor: pointer; padding: 1rem 1.25rem; font-weight: 700; color: var(--color-primary); }
 .inclusions__table-wrap { padding: 0 1.25rem 1.25rem; }
