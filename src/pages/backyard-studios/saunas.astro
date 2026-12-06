@@ -16,7 +16,7 @@ const models = product.data.models ?? [];
 const QUOTE = '/contact/?interest=sauna';
 
 const steps = [
-  { t: 'Choose a starting point', d: 'Pick one of the example models below, or tell us what you have in mind. Every size and layout can be changed.' },
+  { t: 'Choose a starting point', d: 'Pick one of the example models above, or tell us what you have in mind. Every size and layout can be changed.' },
   { t: 'Send us your site', d: 'A few photos and a short video of where the sauna will go, plus the access from the street. We check crane and truck access, the base and power.' },
   { t: 'Design and approvals', d: 'We confirm the layout, heater, timbers and finishes, give you a fixed quote and look after the Class 10a and plumbing approvals.' },
   { t: 'Built in our factory', d: 'Your sauna is framed, insulated, lined, benched and wired in our Noosaville factory, out of the weather.' },
@@ -74,7 +74,7 @@ const options = [
 ];
 
 const faqs = [
-  { q: 'Can I have a roof overhang over the front?', a: 'Yes, there are three ways to do it. Standard: the roof finishes flush with the front wall, so a 2.4 m module travels at legal road width. Option 2: we add a front overhang to the full-depth module, which then travels as a wide load. We can transport modules up to 4.5 m wide, but wider loads need permits and pilot vehicles, which adds to the delivery cost. Option 3: we build the module 2.0 m deep and add a 400 mm overhang, so it still travels at 2.4 m; the hot room is a little shallower (about 1.76 m inside) but the benches still run wall to wall. The Social is 3.5 m wide, so it travels as an oversize load either way (about 4.1 m with a front overhang).' },
+  { q: 'Can I have a roof overhang over the front?', a: 'Yes, there are three ways to do it (see Roof options above). Standard: the roof finishes flush with the front wall, so a 2.4 m module travels at legal road width. Option 2: we add a front overhang to the full-depth module, which then travels as a wide load. We can transport modules up to 4.5 m wide, but wider loads need permits and pilot vehicles, which adds to the delivery cost. Option 3: we build the module 2.0 m deep and add a 400 mm overhang, so it still travels at 2.4 m; the hot room is a little shallower (about 1.76 m inside) but the benches still run wall to wall. The Social is 3.5 m wide, so it travels as an oversize load either way (about 4.1 m with a front overhang).' },
   { q: 'Are these the only sizes you build?', a: 'No. The four models are examples to show what fits in one module and what it costs to start with. We can change the length, width, layout, benches, windows and finishes, or design one from scratch.' },
   { q: 'Will a crane reach my backyard?', a: 'Usually, yes. Mobile cranes can lift over a house from the street or driveway. We check overhead power lines, trees, street space and where the crane can set up from your photos, and tell you before you commit.' },
   { q: 'What base does it need?', a: 'Screw piles or a level concrete slab. We can arrange screw piles before delivery so the sauna goes straight from the truck onto its base.' },
@@ -185,6 +185,27 @@ const slug = (n: string) => n.toLowerCase().replace(/\s+/g, '-');
     </div>
   </section>
 
+  <section class="section" id="roof-options">
+    <div class="container">
+      <h2>Roof options</h2>
+      <p class="lede">Shown on the Classic. The same options suit the Nook and the Thermal Suite.</p>
+      <div class="roof-opts">
+        <figure>
+          <img src="/images/saunas/classic.webp" alt="Classic modular sauna with the roof flush at the front" width="1600" height="900" loading="lazy" />
+          <figcaption><strong>Standard: flush roof.</strong> The 2.4 m module travels at legal road width.</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/saunas/classic-overhang.webp" alt="Classic modular sauna with a 600 mm front roof overhang and downlights" width="1600" height="900" loading="lazy" />
+          <figcaption><strong>Front overhang.</strong> A 600 mm overhang fitted in the factory. About 3.0 m wide, so it travels as a wide load, which adds permits and pilot vehicles to delivery.</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/saunas/classic-2.0m.webp" alt="Classic modular sauna built 2.0 m deep with a 400 mm front roof overhang" width="1600" height="900" loading="lazy" />
+          <figcaption><strong>2.0 m deep with overhang.</strong> A 2.0 m module plus a 400 mm overhang, 2.4 m overall, so it still travels at legal width. The hot room is about 1.76 m deep inside, and the benches still run wall to wall.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container">
       <h2>How it works</h2>
@@ -279,6 +300,10 @@ h2 { margin-bottom: 1rem; }
 .model-row__facts strong { font-size: var(--font-size-xl); }
 .model-row__facts span { color: var(--color-text-muted); }
 .model-row__media img { width: 100%; height: auto; border-radius: var(--radius-card); display: block; }
+.roof-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+.roof-opts figure { margin: 0; }
+.roof-opts img { width: 100%; height: auto; border-radius: var(--radius-card); display: block; }
+.roof-opts figcaption { font-size: .9rem; margin-top: .5rem; }
 .model-row__alt { margin: .75rem 0 0; }
 .model-row__alt img { width: 100%; height: auto; border-radius: var(--radius-card); display: block; }
 .model-row__alt figcaption { font-size: .85rem; color: var(--color-text-muted, #555); margin-top: .35rem; }
