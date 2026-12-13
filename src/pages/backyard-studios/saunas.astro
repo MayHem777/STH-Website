@@ -34,13 +34,15 @@ const sizing = [
   { item: 'Heater size', ours: 'About 1 kW per m³ of hot room', why: 'Plus about 1.2 m³ for every square metre of glass, which loses heat faster than an insulated wall.' },
   { item: 'Glass', ours: 'Single-glazed safety glass, kept modest', why: 'Every pane is safety glass. Big windows let a lot of heat out, so we keep them to a sensible size.' },
   { item: 'Door', ours: 'Cedar-framed safety glass, about 743 × 1990 mm', why: 'Opens outwards, with no lock, so it can always be pushed open from inside. Cedar handles, because metal gets too hot to touch.' },
+  { item: 'Floor', ours: 'Solid cedar or tiles', why: 'Two options, your choice. Solid cedar is warm underfoot and matches the benches. Tiles are hard-wearing and easy to wash down.' },
   { item: 'Ventilation', ours: 'Fresh air in near the heater, out on the far side', why: 'Keeps the air fresh and the heat even without cooling the benches.' },
 ];
 
 const included = [
   'Insulated walls and ceiling with a foil vapour barrier',
   'Western red cedar or thermally modified timber lining',
-  'Two-tier benches and duckboards in the same timber',
+  'Two-tier benches in the same timber',
+  'Floor in solid cedar or tiles (your choice)',
   'Sauna heater, stones and controller (or infrared panels)',
   'Cedar-framed glass doors with cedar handles (clear glass to the hot room, etched privacy glass to change rooms)',
   'Safety glass window',
@@ -81,6 +83,7 @@ const faqs = [
   { q: 'What power does it need?', a: 'An electric sauna heater needs its own circuit from your switchboard, sized to the heater. Larger heaters (above about 9 kW) often need three-phase power. We check your switchboard as part of the site check, or you can choose a wood-fired heater.' },
   { q: 'Do I need council approval?', a: 'A sauna is a Class 10a outbuilding. Most models need a building approval, and showers or drained plunges need plumbing approval. We look after this for you.' },
   { q: 'Can it be moved later?', a: 'Yes. Each sauna sits on a steel floor base with lifting points, so it can be lifted out and moved if you move house.' },
+  { q: 'What is the floor made of?', a: 'There are two options: a solid cedar floor or a tiled floor. Cedar is warm underfoot and matches the benches; tiles are hard-wearing and easy to wash down. Tell us which you prefer when we quote.' },
   { q: 'Why build in a factory?', a: 'Building indoors keeps the timber dry and the work consistent, and it means your backyard only has a day or so of disruption instead of weeks of construction.' },
 ];
 
@@ -127,6 +130,7 @@ const slug = (n: string) => n.toLowerCase().replace(/\s+/g, '-');
     subtitle={product.data.tagline}
     image={product.data.heroImage}
     spotKey="studio/saunas/main"
+    class="hero--sauna"
     imageAlt={product.data.heroImageAlt ?? 'Modular sauna'}
     ctaText="Get a sauna quote"
     ctaHref={QUOTE}
@@ -286,6 +290,10 @@ const slug = (n: string) => n.toLowerCase().replace(/\s+/g, '-');
 </BaseLayout>
 
 <style>
+/* Show the whole building on wide screens (Mitch 13 Dec: hero was too zoomed in) */
+:global(.hero--sauna.hero--has-image) { min-height: clamp(620px, 56.25vw, calc(100vh - 72px)); }
+:global(.hero--sauna .hero__bg img) { object-position: 50% 28%; }
+
 .sauna-intro { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: start; line-height: 1.75; }
 .sauna-intro p { margin-bottom: 1rem; }
 .custom-note { background: var(--color-primary); color: #fff; border-radius: var(--radius-card); padding: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; }
