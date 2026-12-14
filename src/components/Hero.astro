@@ -11,6 +11,7 @@ export interface Props {
   overlay?: boolean;
   centered?: boolean;
   spotKey?: string;
+  class?: string;
 }
 
 const {
@@ -25,12 +26,13 @@ const {
   overlay = true,
   centered = false,
   spotKey,
+  class: extraClass,
 } = Astro.props;
 import { photo } from '../lib/photos';
 const pic = photo(image, spotKey);
 ---
 
-<section class:list={['hero', { 'hero--has-image': pic.src, 'hero--centered': centered }]}>
+<section class:list={['hero', extraClass, { 'hero--has-image': pic.src, 'hero--centered': centered }]}>
   {pic.src && (
     <div class="hero__bg" aria-hidden="true">
       <img src={pic.src} data-spot={pic.n} alt={imageAlt} width="1440" height="700" loading="eager" fetchpriority="high" />

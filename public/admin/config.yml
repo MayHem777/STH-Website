@@ -133,6 +133,33 @@ collections:
       - { label: "Sort Order", name: order, widget: number, default: 99 }
       - { label: "Hero Image", name: heroImage, widget: image, required: false }
       - { label: "Hero Image Alt Text", name: heroImageAlt, widget: string, required: false }
+      - { label: "Features", name: features, widget: list, required: false }
+      - label: "Specifications"
+        name: specs
+        widget: object
+        required: false
+        fields:
+          - { label: "Classification", name: Classification, widget: string, required: false }
+          - { label: "Builder Licence", name: Builder, widget: string, required: false }
+          - { label: "Foundation", name: Foundation, widget: string, required: false }
+          - { label: "On site", name: "On site", widget: string, required: false }
+      - label: "Models"
+        name: models
+        widget: list
+        required: false
+        hint: "Saunas page: the example models. Leave Price From empty to show 'Price on request'."
+        fields:
+          - { label: "Name", name: name, widget: string }
+          - { label: "Description", name: blurb, widget: text }
+          - { label: "Price From (incl. GST, ex factory)", name: priceFrom, widget: number, value_type: int, required: false }
+          - { label: "Size", name: size, widget: string, required: false }
+          - { label: "People and hot room size", name: area, widget: string, required: false }
+          - { label: "Image", name: image, widget: image, required: false }
+          - { label: "Image Alt Text", name: imageAlt, widget: string, required: false }
+          - { label: "Second Image (e.g. with roof overhang)", name: image2, widget: image, required: false }
+          - { label: "Second Image Alt Text", name: image2Alt, widget: string, required: false }
+          - { label: "Second Image Caption", name: image2Caption, widget: string, required: false }
+          - { label: "Floor Plan", name: floorPlan, widget: image, required: false }
       - { label: "Page Body", name: body, widget: markdown }
 
   # ─── Blog ────────────────────────────────────────────────────────

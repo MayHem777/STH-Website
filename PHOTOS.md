@@ -339,7 +339,7 @@ To load the photos: `node scripts/import-photos.mjs "<folder>"`, then build and 
 | 330 | [Retreat: photo gallery 1](/modular-homes/retreat/) | Retreat, inside or out | Landscape | `/images/old/retreat/01.webp` |
 | 331 | [Retreat: photo gallery 2](/modular-homes/retreat/) | Retreat, inside or out | Landscape | `/images/old/retreat/02.webp` |
 | 332 | [Backyard Offices: main photo (also its card on the studios and home pages)](/backyard-studios/offices/) | Best photo of a backyard office we built | Landscape | `/images/banksia-office.jpg` |
-| 333 | [Backyard Saunas: main photo (also its card on the studios and home pages)](/backyard-studios/saunas/) | Best photo of a backyard sauna we built | Landscape | `/images/custom-sauna-2.jpg` |
+| 333 | [Modular Saunas: main photo (also its card on the studios and home pages)](/backyard-studios/saunas/) | Best photo of a modular sauna we built | Landscape | `/images/saunas/social-hero.webp` |
 | 334 | [Utility Rooms: main photo (also its card on the studios and home pages)](/backyard-studios/utility-rooms/) | Best photo of a utility room we built | Landscape | `/images/banksia-office.jpg` |
 | 335 | [About page, beside "Who we are"](/about/) | Mitch and Nat or the team at work (current staff only) | Square-ish | `/images/about-workshop.webp` |
 | 336 | [Google ads page: background behind the top section](/google-ads-offer/) | Tall or wide exterior shot with space for text | Wide, landscape | `/images/lp/lp-hero-google.webp` |
@@ -387,3 +387,8 @@ To load the photos: `node scripts/import-photos.mjs "<folder>"`, then build and 
 | 378 | [New 1 bedroom A (name to come): main photo (also its card on the modular pages and home page)](/modular-homes/1-bedroom/new-1-bedroom-a/) | Best exterior of a New 1 bedroom A (name to come) (real build if we have one) | Landscape | none (hidden until filled) |
 | 379 | [New 1 bedroom B (name to come): main photo (also its card on the modular pages and home page)](/modular-homes/1-bedroom/new-1-bedroom-b/) | Best exterior of a New 1 bedroom B (name to come) (real build if we have one) | Landscape | none (hidden until filled) |
 | 380 | [Daintree: main photo (also its card on the modular pages and home page)](/modular-homes/1-bedroom/daintree-1-bedroom/) | Best exterior of a Daintree (real build if we have one) | Landscape | none (hidden until filled) |
+| 381 | [Modular Saunas: Nook model photo](/backyard-studios/saunas/) | Nook exterior | Landscape | `/images/saunas/nook.webp` |
+| 382 | [Modular Saunas: Classic model photo](/backyard-studios/saunas/) | Classic exterior | Landscape | `/images/saunas/classic.webp` |
+| 383 | [Modular Saunas: Thermal Suite model photo](/backyard-studios/saunas/) | Thermal Suite exterior | Landscape | `/images/saunas/thermal-suite.webp` |
+| 384 | [Modular Saunas: "How we size a sauna", beside the heading](/backyard-studios/saunas/) | Inside a hot room: benches, heater and lighting | Landscape | `/images/saunas/interior.webp` |
+| 385 | [Modular Saunas: "Delivered and craned in"](/backyard-studios/saunas/) | A sauna being craned into a backyard | Landscape | `/images/saunas/crane-lift.webp` |

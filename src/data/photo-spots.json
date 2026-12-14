@@ -2992,10 +2992,10 @@
   "n": 333,
   "key": "studio/saunas/main",
   "page": "/backyard-studios/saunas/",
-  "where": "Backyard Saunas: main photo (also its card on the studios and home pages)",
-  "shows": "Best photo of a backyard sauna we built",
+  "where": "Modular Saunas: main photo (also its card on the studios and home pages)",
+  "shows": "Best photo of a modular sauna we built",
   "shape": "landscape",
-  "current": "/images/custom-sauna-2.jpg"
+  "current": "/images/saunas/social-hero.webp"
  },
  {
   "n": 334,
@@ -3388,5 +3388,50 @@
   "where": "Daintree: main photo (also its card on the modular pages and home page)",
   "shows": "Best exterior of a Daintree (real build if we have one)",
   "shape": "landscape"
+ },
+ {
+  "n": 381,
+  "key": "studio/saunas/model-nook",
+  "page": "/backyard-studios/saunas/",
+  "where": "Modular Saunas: Nook model photo",
+  "shows": "Nook exterior",
+  "shape": "landscape",
+  "current": "/images/saunas/nook.webp"
+ },
+ {
+  "n": 382,
+  "key": "studio/saunas/model-classic",
+  "page": "/backyard-studios/saunas/",
+  "where": "Modular Saunas: Classic model photo",
+  "shows": "Classic exterior",
+  "shape": "landscape",
+  "current": "/images/saunas/classic.webp"
+ },
+ {
+  "n": 383,
+  "key": "studio/saunas/model-thermal-suite",
+  "page": "/backyard-studios/saunas/",
+  "where": "Modular Saunas: Thermal Suite model photo",
+  "shows": "Thermal Suite exterior",
+  "shape": "landscape",
+  "current": "/images/saunas/thermal-suite.webp"
+ },
+ {
+  "n": 384,
+  "key": "studio/saunas/interior",
+  "page": "/backyard-studios/saunas/",
+  "where": "Modular Saunas: \"How we size a sauna\", beside the heading",
+  "shows": "Inside a hot room: benches, heater and lighting",
+  "shape": "landscape",
+  "current": "/images/saunas/interior.webp"
+ },
+ {
+  "n": 385,
+  "key": "studio/saunas/crane-lift",
+  "page": "/backyard-studios/saunas/",
+  "where": "Modular Saunas: \"Delivered and craned in\"",
+  "shows": "A sauna being craned into a backyard",
+  "shape": "landscape",
+  "current": "/images/saunas/crane-lift.webp"
  }
 ]

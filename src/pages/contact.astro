@@ -41,6 +41,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <span class="product-choice__sub">Fully liveable, road-registerable</span>
               </label>
               <label class="product-choice">
+                <!-- HubSpot: 'Modular Sauna' must be added as an option on the product_interest property, or HubSpot drops it. The sauna model is also written into the message so nothing is lost. -->
+                <input type="radio" name="product_interest" value="Modular Sauna" />
+                <span class="product-choice__label">Modular Sauna</span>
+                <span class="product-choice__sub">Factory built, craned into place</span>
+              </label>
+              <label class="product-choice">
                 <input type="radio" name="product_interest" value="Not Sure Yet" />
                 <span class="product-choice__label">Not Sure Yet</span>
                 <span class="product-choice__sub">Happy to talk it through</span>
@@ -122,6 +128,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   <option value="Boiling Pot - 9m">Boiling Pot - 9m</option>
                   <option value="Lennox - 9m or 10m">Lennox - 9m or 10m</option>
                   <option value="Custom Design">Custom Design</option>
+                </select>
+              </div>
+
+              <!-- Conditional: Modular Sauna only. Not a HubSpot field: its value goes into the message. -->
+              <div class="form-field form-field--conditional form-field--sauna" hidden>
+                <label for="sauna_model">Which sauna interests you?</label>
+                <select id="sauna_model" name="sauna_model">
+                  <option value=""></option>
+                  <option value="Nook (2-3 people)">Nook (2-3 people)</option>
+                  <option value="Classic (3-4 people, change room)">Classic (3-4 people, change room)</option>
+                  <option value="Thermal Suite (4-6 people, shower + cold plunge)">Thermal Suite (4-6 people, shower + cold plunge)</option>
+                  <option value="Social (6-8 people)">Social (6-8 people)</option>
+                  <option value="Custom size or layout">Custom size or layout</option>
+                  <option value="Not sure yet">Not sure yet</option>
                 </select>
               </div>
 
@@ -249,6 +269,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     var submitErr = document.getElementById('sth-submit-err');
     var thowFields = form.querySelectorAll('.form-field--thow');
     var class1aFields = form.querySelectorAll('.form-field--class1a');
+    var saunaFields = form.querySelectorAll('.form-field--sauna');
+
+    // /contact/?interest=sauna&model=Classic preselects the sauna option (links from the saunas page)
+    (function () {
+      var q = new URLSearchParams(window.location.search);
+      if (q.get('interest') !== 'sauna') return;
+      var radio = form.querySelector('input[name="product_interest"][value="Modular Sauna"]');
+      if (radio) radio.checked = true;
+      var m = q.get('model');
+      var sel = form.querySelector('#sauna_model');
+      if (m && sel) {
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value.indexOf(m + ' (') === 0) { sel.selectedIndex = i; break; }
+        }
+      }
+    })();
 
     function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }
     function validPhone(v) { return /^[\d\s\+\-\(\)]{8,15}$/.test(v.trim()); }
@@ -272,6 +308,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       toggle(thowFields, interest === 'Tiny House on Wheels');
       toggle(class1aFields, interest === 'Modular Home or Granny Flat (Class 1a)');
+      toggle(saunaFields, interest === 'Modular Sauna');
 
       step1.hidden = true;
       step2.hidden = false;
@@ -335,6 +372,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       // Attribution (UTM / gclid / fbclid kept from the landing URL) via LeadTracking in BaseLayout.
       // The contact form never sets the 'sth_conv' ad-conversion flag: enquiries here are not ad conversions.
+      // Sauna enquiries: put the interest and model at the top of the message, so they reach
+      // HubSpot even if the property options haven't been added yet.
+      if (selectedInterest() === 'Modular Sauna') {
+        var sm = form.querySelector('#sauna_model').value.trim();
+        var note = '[Modular Sauna' + (sm ? ': ' + sm : '') + ']';
+        var msg = null;
+        for (var j = 0; j < fields.length; j++) if (fields[j].name === 'message') msg = fields[j];
+        if (msg) msg.value = note + '\n' + msg.value; else fields.push({ name: 'message', value: note });
+      }
+
       var ctx = (window.STHLead && window.STHLead.hubspotContext()) || { pageUri: window.location.href, pageName: document.title };
       var payload = { fields: fields, context: ctx };
 
